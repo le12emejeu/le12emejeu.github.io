@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le 12ème Jeu - Soirées et dimanches jeux de société à Ambarès-et-Lagrave</title>
+
+    <!-- FullCalendar + ical.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.15/locales/fr.global.min.js"></script>
+
+    <style>
+        :root {
+            --turq: #00897b;
+            --red: #e53935;
+            --yellow: #f57c00;
+            --purple: #7b1fa2;
+            --dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #fce7f3 100%);
+            background-attachment: fixed;
+            color: var(--dark);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            width: 100%;
+            max-width: 850px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid #ffffff;
+        }
+
+        .banner-container {
+            width: 100%;
+            background: #eef8f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid #f1f5f9;
+            padding: 10px 0;
+        }
+
+        .banner-img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 8px;
+        }
+
+        .content-padding {
+            padding: 25px;
+        }
+
+        h1 {
+            color: var(--red);
+            text-align: center;
+            margin-top: 0;
+            font-size: 1.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.05rem;
+            color: #475569;
+            margin-bottom: 22px;
+            font-weight: 600;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e1;
+        }
+
+        .formats-comparison {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .format-card {
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
+        }
+
+        .format-evening {
+            background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
+            border: 2px solid #fecaca;
+            border-left: 6px solid var(--red);
+        }
+
+        .format-sunday {
+            background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+            border: 2px solid #fde68a;
+            border-left: 6px solid var(--yellow);
+        }
+
+        .format-title {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .format-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 0.94rem;
+            line-height: 1.5;
+        }
+
+        .format-list li + li {
+            margin-top: 7px;
+        }
+
+        .format-note {
+            font-size: 0.86rem;
+            color: #64748b;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .format-card a,
+        .spec-item a {
+            color: #0d9488;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dashed #0d9488;
+            padding-bottom: 1px;
+            transition: all 0.2s ease;
+        }
+
+        .format-card a:hover,
+        .spec-item a:hover {
+            color: var(--red);
+            border-bottom-color: var(--red);
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 4px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .spec-item {
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease;
+        }
+
+        .spec-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .bg-mint {
+            background-color: #e6f4ea;
+            border-left: 5px solid #34a853;
+        }
+        .bg-coral {
+            background-color: #fce8e6;
+            border-left: 5px solid #ea4335;
+        }
+        .bg-amber {
+            background-color: #fef7e0;
+            border-left: 5px solid #fbbc04;
+        }
+        .bg-purple {
+            background-color: #f3e8fd;
+            border-left: 5px solid #a142f4;
+        }
+        .bg-blue {
+            background-color: #e8f0fe;
+            border-left: 5px solid #4285f4;
+        }
+        .bg-rose {
+            background-color: #fde8ef;
+            border-left: 5px solid #e91e63;
+        }
+
+        .spec-item strong,
+        .format-card strong {
+            color: #1e293b;
+        }
+
+        .links-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.18);
+        }
+
+        .btn-helloasso { background: linear-gradient(135deg, #00c853, #009688); }
+        .btn-myludo { background: linear-gradient(135deg, #ff9800, #f57c00); }
+        .btn-facebook { background: linear-gradient(135deg, #1877f2, #1565c0); }
+        .btn-agenda { background: linear-gradient(135deg, #0288d1, #01579b); }
+
+        .calendar-box {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 18px;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .calendar-box h2 {
+            margin: 0;
+            flex-shrink: 0;
+            font-size: 1.25rem;
+            color: var(--turq);
+        }
+
+        .calendar-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .calendar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            flex: 0 1 auto;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .calendar-actions .btn {
+            flex: 0 1 auto;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+
+        .calendar-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .legend-dot.evening {
+            background-color: #0288d1;
+            border: 1px solid #01579b;
+        }
+
+        .legend-dot.sunday {
+            background-color: #f57c00;
+            border: 1px solid #c2410c;
+        }
+
+        .calendar-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            background: #ffffff;
+            padding: 12px;
+            box-sizing: border-box;
+            text-align: left;
+            min-height: 260px;
+        }
+
+        .fc {
+            --fc-button-bg-color: #00897b;
+            --fc-button-border-color: #00897b;
+            --fc-button-hover-bg-color: #00695c;
+            --fc-button-hover-border-color: #00695c;
+            --fc-button-active-bg-color: #004d40;
+            --fc-button-active-border-color: #004d40;
+            --fc-today-bg-color: #e0f2f1;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .fc .fc-toolbar-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-transform: capitalize;
+        }
+
+        .fc .fc-daygrid-event-dot {
+            display: none !important;
+        }
+
+        .fc .fc-daygrid-event:not(.fc-event-allday) .fc-event-title {
+            display: none !important;
+        }
+
+        .fc .fc-daygrid-event.fc-event-allday .fc-event-title {
+            display: inline !important;
+            font-weight: 700;
+            white-space: normal;
+        }
+
+        .fc .fc-daygrid-event .fc-event-main-frame {
+            justify-content: center;
+        }
+
+        .fc .fc-daygrid-event .fc-event-time {
+            font-weight: 700;
+            margin-right: 0;
+        }
+
+        .fc .fc-daygrid-event {
+            background-color: #0288d1;
+            border: 1px solid #01579b;
+            color: #ffffff;
+            padding: 3px 6px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .fc .fc-daygrid-event.fc-event-sunday {
+            background-color: #f57c00;
+            border: 1px solid #c2410c;
+            color: #ffffff;
+        }
+
+        .fc .fc-list-event.fc-event-sunday .fc-list-event-dot {
+            border-color: #f57c00;
+        }
+
+        .fc .fc-daygrid-event:hover,
+        .fc .fc-list-event:hover {
+            filter: brightness(1.06);
+            cursor: pointer;
+        }
+
+        .fc .fc-daygrid-event .fc-event-main,
+        .fc .fc-daygrid-event .fc-event-time {
+            color: #ffffff;
+        }
+
+        .fc .fc-list-event-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .fc .fc-daygrid-event.fc-event-highlight {
+            background-color: #e53935 !important;
+            border: 2px solid #991b1b !important;
+            color: #ffffff !important;
+            box-shadow: 0 3px 10px rgba(229, 57, 53, 0.35);
+        }
+
+        .fc .fc-list-event.fc-event-highlight td {
+            background-color: #fef2f2 !important;
+            font-weight: 700;
+        }
+
+        .fc .fc-daygrid-day.fc-day-highlight {
+            background-color: #fef2f2 !important;
+        }
+
+        .fc .fc-daygrid-day.fc-day-highlight .fc-daygrid-day-number {
+            background-color: #e53935;
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 2px 7px;
+            font-weight: 700;
+            margin: 4px;
+        }
+
+        @media (max-width: 599px) {
+            .content-padding {
+                padding: 15px;
+            }
+
+            .calendar-box {
+                padding: 10px;
+            }
+
+            .calendar-wrapper {
+                padding: 8px;
+            }
+
+            .fc .fc-header-toolbar {
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: space-between;
+            }
+
+            .fc .fc-toolbar-chunk:nth-child(2) {
+                order: -1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 2px;
+            }
+
+            .fc .fc-toolbar-title {
+                font-size: 1.05rem;
+            }
+
+            .fc .fc-button {
+                padding: 5px 8px;
+                font-size: 0.78rem;
+            }
+
+            .fc .fc-col-header-cell-cushion {
+                font-size: 0.75rem;
+                padding: 4px 2px;
+            }
+
+            .fc .fc-daygrid-day-number {
+                font-size: 0.75rem;
+                padding: 2px 4px;
+            }
+
+            .fc .fc-daygrid-event {
+                font-size: 0.72rem;
+                padding: 2px 3px;
+                line-height: 1.2;
+            }
+        }
+
+        .event-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .event-modal-backdrop.open {
+            display: flex;
+        }
+
+        .event-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 540px;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+            animation: modalFadeIn 0.18s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .event-modal-header {
+            background: linear-gradient(135deg, #00897b, #0288d1);
+            color: #ffffff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .event-modal-header.sunday {
+            background: linear-gradient(135deg, #f57c00, #ea580c);
+        }
+
+        .event-modal-header.highlight {
+            background: linear-gradient(135deg, #e53935, #c62828);
+        }
+
+        .event-modal-title {
+            margin: 0;
+            font-size: 1.25rem;
+            line-height: 1.3;
+        }
+
+        .event-modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #ffffff;
+            font-size: 1.3rem;
+            line-height: 1;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event-modal-close:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .event-modal-body {
+            padding: 20px;
+            color: var(--dark);
+            font-size: 0.98rem;
+            line-height: 1.55;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .event-modal-meta {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .event-modal-meta div + div {
+            margin-top: 6px;
+        }
+
+        .event-modal-desc {
+            word-break: break-word;
+            color: #334155;
+        }
+
+        .event-modal-desc p {
+            margin: 0 0 10px;
+        }
+
+        .event-modal-desc p:last-child {
+            margin-bottom: 0;
+        }
+
+        .event-modal-desc ul,
+        .event-modal-desc ol {
+            margin: 8px 0 12px;
+            padding-left: 20px;
+        }
+
+        .event-modal-desc li {
+            margin-bottom: 6px;
+        }
+
+        .event-modal-desc li > p {
+            margin: 0;
+        }
+
+        .event-modal-desc a {
+            color: #0d9488;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px dashed #0d9488;
+        }
+
+        .event-modal-desc a:hover {
+            color: var(--red);
+            border-bottom-color: var(--red);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        @media (min-width: 600px) {
+            .formats-comparison {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .specs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="banner-container">
+            <img src="banniere.jpg" alt="Association Le 12ème Jeu" class="banner-img">
+        </div>
+
+        <div class="content-padding">
+            <h1>Soirées &amp; Dimanches Jeux de société - Le 12ème Jeu</h1>
+            <p class="intro-text">
+                Rejoignez-nous dans une ambiance chaleureuse, conviviale, sympathique et ouverte à tous !
+            </p>
+
+            <div class="formats-comparison">
+                <section class="format-card format-evening" aria-label="Soirées jeux du mardi et vendredi">
+                    <h2 class="format-title">🌙 Soirées jeux (Mardis &amp; Vendredis)</h2>
+                    <ul class="format-list">
+                        <li>
+                            📅 <strong>Dates :</strong> Mardis des semaines impaires + 1er vendredi du mois (<a href="https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20" target="_blank" rel="noopener noreferrer">📅 Ajouter à mon agenda</a>)
+                        </li>
+                        <li>
+                            ⏰ <strong>Horaires :</strong> Dès 19h00
+                            <span class="format-note">Conseil : il est préférable d'arriver à l'heure, car il peut être plus délicat d'intégrer des parties déjà bien entamées.</span>
+                        </li>
+                        <li>
+                            📍 <strong>Lieu :</strong> <a href="https://maps.app.goo.gl/qfcKpgMzVD4qNe9i6" target="_blank" rel="noopener noreferrer">Vieille Halle, 58 rue Edmond Faulat, 33440 Ambarès-et-Lagrave</a> (à côté de l'église).
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="format-card format-sunday" aria-label="Dimanche après-midi jeu">
+                    <h2 class="format-title">☀️ Dimanche après-midi jeu</h2>
+                    <ul class="format-list">
+                        <li>
+                            📅 <strong>Dates :</strong> Un dimanche après-midi par mois (voir l'agenda ci-dessous)
+                        </li>
+                        <li>
+                            ⏰ <strong>Horaires :</strong> 14h - 17h
+                        </li>
+                        <li>
+                            📍 <strong>Lieu :</strong> <a href="https://www.google.com/maps/search/2+Hameau+de+la+Clairi%C3%A8re,+33440+AMBARES?entry=gmail&source=g" target="_blank" rel="noopener noreferrer">Salle du Hameau de Marsillon, 2 Hameau de la Clairière, 33440 Ambarès-et-Lagrave</a>
+                        </li>
+                        <li>
+                            🎲 <strong>Ambiance :</strong> Idéal pour jouer en famille.
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-item bg-amber">
+                    💶 <strong>Tarifs :</strong> Gratuit la 1ère séance ! Puis <a href="https://www.helloasso.com/associations/le-douzieme-jeu" target="_blank" rel="noopener noreferrer">adhésion</a> 5€/an (+ de 8 ans, valable un an de date à date).<br/>L'adhésion permet d'avoir 10% de réduction dans plusieurs boutiques de jeu partenaires.
+                </div>
+                <div class="spec-item bg-mint">
+                    🎲 <strong>Jeux proposés :</strong> Viens jouer, avec ou sans jeu ! Chacun amène ce qu'il veut faire découvrir.<br/><a href="https://www.myludo.fr/#!/profil/claude-69807/friends" target="_blank" rel="noopener noreferrer">consulter les ludothèques perso des adhérents</a>.
+                </div>
+                <div class="spec-item bg-purple">
+                    👶 <strong>Age :</strong> Déconseillé aux - de 9 ans en soirée du fait de l'heure tardive. Moins de 12 ans obligatoirement accompagnés.
+                </div>
+                <div class="spec-item bg-rose">
+                    📞 <strong>Contact &amp; Infos :</strong> 06 79 10 50 45, notre site <a href="https://www.helloasso.com/associations/le-douzieme-jeu" target="_blank" rel="noopener noreferrer">Hello Asso</a> ou via notre <a href="https://www.facebook.com/p/Le-12e-jeu-61589676959777/" target="_blank" rel="noopener noreferrer">Page Facebook</a>.
+                </div>
+                <div class="spec-item bg-blue">
+                    🎪 <strong>Bénévolat :</strong> Si vous souhaitez nous aider en tant que bénévole pour notre festival "Grave de jeu" du 11 septembre 2027, n'hésitez pas à vous signaler.
+                </div>
+            </div>
+
+            <div class="links-bar">
+                <a href="https://www.helloasso.com/associations/le-douzieme-jeu" class="btn btn-helloasso" target="_blank" rel="noopener noreferrer">🎟️ Adhérer sur HelloAsso</a>
+                <a href="https://www.facebook.com/p/Le-12e-jeu-61589676959777/" class="btn btn-facebook" target="_blank" rel="noopener noreferrer">👥 Page Facebook</a>
+            </div>
+
+            <div class="calendar-box">
+                <div class="calendar-header">
+                    <h2>🗓️ Agenda en Ligne</h2>
+                    <div class="calendar-actions">
+                        <a href="https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20" class="btn btn-agenda" target="_blank" rel="noopener noreferrer">📅 Ajouter à mon Agenda</a>
+                        <a href="https://calendar.google.com/calendar/ical/le12emejeu%40gmail.com/public/basic.ics" class="btn btn-agenda" target="_blank" rel="noopener noreferrer">📅 Ajouter à mon agenda (ICS)</a>
+                    </div>
+                </div>
+                <p style="font-size: 0.9rem; margin-top: 0; margin-bottom: 10px; color: #64748b;">Pensez à vérifier l'agenda pour confirmer les dates et horaires ! Cliquez sur une date pour voir les détails.</p>
+                <div class="calendar-legend" aria-label="Légende du calendrier">
+                    <span class="legend-item"><span class="legend-dot evening"></span>Soirées jeux (dès 19h)</span>
+                    <span class="legend-item"><span class="legend-dot sunday"></span>Dimanche jeu (14h–17h)</span>
+                </div>
+                <div class="calendar-wrapper">
+                    <div id="fullcalendar-agenda">Chargement du calendrier...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fenêtre modale détail d'événement -->
+    <div id="event-modal-backdrop" class="event-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+        <div class="event-modal">
+            <div id="event-modal-header" class="event-modal-header">
+                <h3 id="event-modal-title" class="event-modal-title"></h3>
+                <button id="event-modal-close" class="event-modal-close" aria-label="Fermer">&times;</button>
+            </div>
+            <div class="event-modal-body">
+                <div class="event-modal-meta">
+                    <div id="event-modal-datetime"></div>
+                    <div id="event-modal-location" style="display: none;"></div>
+                </div>
+                <div id="event-modal-desc" class="event-modal-desc"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Association Le 12ème Jeu - Ambarès-et-Lagrave</p>
+    </footer>
+
+    <script>
+        (function () {
+            const LIEU_DIMANCHE = "Salle du Hameau de Marsillon, 2 Hameau de la Clairière, 33440 Ambarès-et-Lagrave";
+
+            function initAgenda() {
+                const calendarEl = document.getElementById("fullcalendar-agenda");
+                if (!calendarEl) return;
+
+                try {
+                    if (typeof FullCalendar === "undefined") {
+                        calendarEl.textContent = "Erreur : FullCalendar n'a pas pu être chargé.";
+                        return;
+                    }
+
+                    const icsUrlDirect = "https://calendar.google.com/calendar/ical/le12emejeu%40gmail.com/public/basic.ics";
+                    const icsUrlLocal = "./agenda.ics";
+                    const icsUrlProxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(icsUrlDirect);
+
+                    const modalBackdrop = document.getElementById("event-modal-backdrop");
+                    const modalHeader = document.getElementById("event-modal-header");
+                    const modalTitle = document.getElementById("event-modal-title");
+                    const modalDatetime = document.getElementById("event-modal-datetime");
+                    const modalLocation = document.getElementById("event-modal-location");
+                    const modalDesc = document.getElementById("event-modal-desc");
+                    const modalClose = document.getElementById("event-modal-close");
+
+                    function fermerModale() {
+                        if (modalBackdrop) modalBackdrop.classList.remove("open");
+                    }
+
+                    if (modalClose) modalClose.addEventListener("click", fermerModale);
+                    if (modalBackdrop) {
+                        modalBackdrop.addEventListener("click", function (e) {
+                            if (e.target === modalBackdrop) fermerModale();
+                        });
+                    }
+                    document.addEventListener("keydown", function (e) {
+                        if (e.key === "Escape") fermerModale();
+                    });
+
+                    function nettoyerHtmlDescription(htmlBrut) {
+                        if (!htmlBrut || !String(htmlBrut).trim()) {
+                            return "<em>Aucune description supplémentaire pour cet événement.</em>";
+                        }
+
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(String(htmlBrut), "text/html");
+
+                        doc.querySelectorAll("script, style, iframe, object, embed, link, meta").forEach((el) => el.remove());
+
+                        doc.querySelectorAll("*").forEach((el) => {
+                            Array.from(el.attributes).forEach((attr) => {
+                                const nom = attr.name.toLowerCase();
+                                const val = attr.value.trim().toLowerCase();
+                                if (nom.startsWith("on") || (nom === "href" && val.startsWith("javascript:"))) {
+                                    el.removeAttribute(attr.name);
+                                }
+                            });
+                            if (el.tagName === "A" && el.hasAttribute("href")) {
+                                el.setAttribute("target", "_blank");
+                                el.setAttribute("rel", "noopener noreferrer");
+                            }
+                        });
+
+                        return doc.body.innerHTML.trim() || "<em>Aucune description supplémentaire pour cet événement.</em>";
+                    }
+
+                    function dateVersIsoLocal(dateObj) {
+                        const yyyy = String(dateObj.getFullYear()).padStart(4, "0");
+                        const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+                        const dd = String(dateObj.getDate()).padStart(2, "0");
+                        return `${yyyy}-${mm}-${dd}`;
+                    }
+
+                    function estDimancheApresMidi(dateObj, summaryText) {
+                        if (dateObj && dateObj.getDay() === 0) return true;
+                        const s = (summaryText || "").toLowerCase();
+                        return s.includes("dimanche") || s.includes("après-midi") || s.includes("apres-midi") || s.includes("marsillon");
+                    }
+
+                    function estEvenementMisEnAvant(debut) {
+                        if (!debut) return false;
+                        return debut.getMonth() === 11 && debut.getDate() === 1 && debut.getHours() === 19;
+                    }
+
+                    function ouvrirModaleEvenement(event) {
+                        if (!modalBackdrop) return;
+                        const start = event.start;
+                        const isSunday = Boolean(event.extendedProps && event.extendedProps.isSunday);
+                        const isHighlight = estEvenementMisEnAvant(start);
+
+                        if (modalHeader) {
+                            modalHeader.classList.toggle("highlight", isHighlight);
+                            modalHeader.classList.toggle("sunday", !isHighlight && isSunday);
+                        }
+                        if (modalTitle) modalTitle.textContent = event.title || (isSunday ? "Dimanche jeu" : "Soirée jeux");
+
+                        if (start && modalDatetime) {
+                            const dateStr = start.toLocaleDateString("fr-FR", {
+                                weekday: "long",
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                            });
+                            const dateCapitalized = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+
+                            if (event.allDay) {
+                                modalDatetime.innerHTML = `📅 <strong>Date :</strong> ${dateCapitalized} (Journée)`;
+                            } else if (isSunday) {
+                                modalDatetime.innerHTML = `📅 <strong>Date :</strong> ${dateCapitalized}<br>⏰ <strong>Horaire :</strong> 14h - 17h`;
+                            } else {
+                                modalDatetime.innerHTML = `📅 <strong>Date :</strong> ${dateCapitalized}<br>⏰ <strong>Horaire :</strong> Dès 19h00`;
+                            }
+                        }
+
+                        const lieu = isSunday
+                            ? LIEU_DIMANCHE
+                            : (event.extendedProps && event.extendedProps.location);
+
+                        if (modalLocation) {
+                            if (lieu) {
+                                modalLocation.style.display = "block";
+                                modalLocation.innerHTML = `📍 <strong>Lieu :</strong> ${lieu}`;
+                            } else {
+                                modalLocation.style.display = "none";
+                            }
+                        }
+
+                        const desc = event.extendedProps && event.extendedProps.description;
+                        if (modalDesc) modalDesc.innerHTML = nettoyerHtmlDescription(desc);
+
+                        modalBackdrop.classList.add("open");
+                    }
+
+                    function icalTimeVersChaineSelonType(icalTime, isAllDay, isSunday) {
+                        if (!icalTime) return null;
+                        const yyyy = String(icalTime.year).padStart(4, "0");
+                        const mm = String(icalTime.month).padStart(2, "0");
+                        const dd = String(icalTime.day).padStart(2, "0");
+                        if (isAllDay) {
+                            return `${yyyy}-${mm}-${dd}`;
+                        }
+                        return isSunday ? `${yyyy}-${mm}-${dd}T14:00:00` : `${yyyy}-${mm}-${dd}T19:00:00`;
+                    }
+
+                    function comparerJourIcalAvecDate(icalTime, jsDate) {
+                        const icalNum = icalTime.year * 10000 + icalTime.month * 100 + icalTime.day;
+                        const jsNum = jsDate.getFullYear() * 10000 + (jsDate.getMonth() + 1) * 100 + jsDate.getDate();
+                        return icalNum - jsNum;
+                    }
+
+                    calendarEl.textContent = "";
+
+                    const calendar = new FullCalendar.Calendar(calendarEl, {
+                        initialView: "dayGridMonth",
+                        locale: "fr",
+                        firstDay: 1,
+                        timeZone: "local",
+                        height: "auto",
+                        displayEventTime: true,
+                        displayEventEnd: false,
+                        eventDisplay: "block",
+                        headerToolbar: {
+                            left: "prev,next today",
+                            center: "title",
+                            right: "dayGridMonth,listMonth"
+                        },
+                        eventTimeFormat: {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            meridiem: false
+                        },
+                        events: async function (fetchInfo, successCallback) {
+                            if (typeof ICAL === "undefined") {
+                                successCallback([]);
+                                return;
+                            }
+
+                            const sources = [icsUrlLocal, icsUrlProxy, icsUrlDirect];
+                            for (const src of sources) {
+                                try {
+                                    const res = await fetch(src, { cache: "no-store" });
+                                    if (!res.ok) continue;
+                                    const icsText = await res.text();
+                                    if (!icsText || !icsText.includes("BEGIN:VCALENDAR")) continue;
+
+                                    const jcalData = ICAL.parse(icsText);
+                                    const comp = new ICAL.Component(jcalData);
+                                    const vevents = comp.getAllSubcomponents("vevent") || [];
+                                    const parsedEvents = [];
+
+                                    vevents.forEach((vevent) => {
+                                        try {
+                                            const event = new ICAL.Event(vevent);
+                                            const summary = event.summary || "Soirée jeux";
+                                            const location = event.location || "";
+                                            const description = event.description || "";
+                                            const isAllDay = Boolean(event.startDate && event.startDate.isDate);
+
+                                            if (event.isRecurring()) {
+                                                const iter = event.iterator();
+                                                let next;
+                                                let guard = 0;
+                                                while ((next = iter.next()) && guard < 500) {
+                                                    guard++;
+                                                    if (comparerJourIcalAvecDate(next, fetchInfo.end) > 0) break;
+                                                    if (comparerJourIcalAvecDate(next, fetchInfo.start) >= 0) {
+                                                        const jsDate = new Date(next.year, next.month - 1, next.day);
+                                                        const isSunday = estDimancheApresMidi(jsDate, summary);
+                                                        parsedEvents.push({
+                                                            title: summary,
+                                                            start: icalTimeVersChaineSelonType(next, isAllDay, isSunday),
+                                                            allDay: isAllDay,
+                                                            classNames: isSunday ? ["fc-event-sunday"] : [],
+                                                            extendedProps: { location, description, isSunday }
+                                                        });
+                                                    }
+                                                }
+                                            } else if (event.startDate) {
+                                                if (comparerJourIcalAvecDate(event.startDate, fetchInfo.end) <= 0) {
+                                                    const jsDate = new Date(event.startDate.year, event.startDate.month - 1, event.startDate.day);
+                                                    const isSunday = estDimancheApresMidi(jsDate, summary);
+                                                    parsedEvents.push({
+                                                        title: summary,
+                                                        start: icalTimeVersChaineSelonType(event.startDate, isAllDay, isSunday),
+                                                        allDay: isAllDay,
+                                                        classNames: isSunday ? ["fc-event-sunday"] : [],
+                                                        extendedProps: { location, description, isSunday }
+                                                    });
+                                                }
+                                            }
+                                        } catch (evErr) {
+                                            // Ignore un événement mal formé
+                                        }
+                                    });
+
+                                    successCallback(parsedEvents);
+                                    return;
+                                } catch (err) {
+                                    // Essaie la source suivante
+                                }
+                            }
+
+                            successCallback([]);
+                        },
+                        eventClick: function (info) {
+                            info.jsEvent.preventDefault();
+                            ouvrirModaleEvenement(info.event);
+                        },
+                        eventDidMount: function (info) {
+                            if (info.event.allDay) {
+                                info.el.classList.add("fc-event-allday");
+                            }
+
+                            if (info.event.extendedProps && info.event.extendedProps.isSunday) {
+                                info.el.classList.add("fc-event-sunday");
+                            }
+
+                            if (info.event.start && estEvenementMisEnAvant(info.event.start)) {
+                                info.el.classList.add("fc-event-highlight");
+                                const isoDate = dateVersIsoLocal(info.event.start);
+                                const cell = calendarEl.querySelector(`.fc-daygrid-day[data-date="${isoDate}"]`);
+                                if (cell) {
+                                    cell.classList.add("fc-day-highlight");
+                                }
+                            }
+                        }
+                    });
+
+                    calendar.render();
+                } catch (err) {
+                    calendarEl.textContent = "Erreur d'affichage de l'agenda : " + (err && err.message ? err.message : err);
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initAgenda);
+            } else {
+                initAgenda();
+            }
+        })();
+    </script>
+</body>
+</html>
