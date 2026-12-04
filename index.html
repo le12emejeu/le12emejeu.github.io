@@ -981,6 +981,8 @@
                                             const location = event.location || "";
                                             const description = event.description || "";
                                             const isAllDay = Boolean(event.startDate && event.startDate.isDate);
+                                            // Un même UID identifie une série et ses éventuelles exceptions.
+                                            const uid = event.uid || summary;
 
                                             if (event.isRecurring()) {
                                                 const iter = event.iterator();
@@ -997,7 +999,7 @@
                                                             start: icalTimeVersChaineSelonType(next, isAllDay, isSunday),
                                                             allDay: isAllDay,
                                                             classNames: isSunday ? ["fc-event-sunday"] : [],
-                                                            extendedProps: { location, description, isSunday }
+                                                            extendedProps: { location, description, isSunday, uid }
                                                         });
                                                     }
                                                 }
@@ -1010,7 +1012,7 @@
                                                         start: icalTimeVersChaineSelonType(event.startDate, isAllDay, isSunday),
                                                         allDay: isAllDay,
                                                         classNames: isSunday ? ["fc-event-sunday"] : [],
-                                                        extendedProps: { location, description, isSunday }
+                                                        extendedProps: { location, description, isSunday, uid }
                                                     });
                                                 }
                                             }
@@ -1019,7 +1021,26 @@
                                         }
                                     });
 
-                                    successCallback(parsedEvents);
+                                    // Google Calendar peut exporter une exception (RECURRENCE-ID)
+                                    // en plus de la série. Si l'exception et l'occurrence générée
+                                    // tombent le même jour, ne conserver qu'un seul affichage.
+                                    // La première entrée du fichier ICS est conservée : cela permet
+                                    // de garder les éventuelles informations de l'exception.
+                                    const evenementsUniques = new Map();
+
+                                    parsedEvents.forEach((evt) => {
+                                        const jour = String(evt.start).slice(0, 10);
+                                        const uid = evt.extendedProps && evt.extendedProps.uid
+                                            ? evt.extendedProps.uid
+                                            : evt.title;
+                                        const cle = `${uid}|${jour}`;
+
+                                        if (!evenementsUniques.has(cle)) {
+                                            evenementsUniques.set(cle, evt);
+                                        }
+                                    });
+
+                                    successCallback(Array.from(evenementsUniques.values()));
                                     return;
                                 } catch (err) {
                                     // Essaie la source suivante
