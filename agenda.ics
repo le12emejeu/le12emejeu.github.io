@@ -37,223 +37,9 @@ DTSTART:19700101T000000
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-DTSTART:20270108T180000Z
-DTEND:20270108T210000Z
-DTSTAMP:20261209T174435Z
-UID:6ss66dr1cdim4b9k6gr6ab9k6cs32bb270q6ab9ic8o36dj371hjee9p6c@google.com
-CREATED:20261119T115041Z
-DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p>\n
- \n\n<p>Rejoignez-nous pour notre soirée jeux des premiers vendredis du mois
-  dans une ambiance chaleureuse\, conviviale et ouverte à tous !</p>\n\n\n<p
- ><b>Horaire :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriv
- er à l'heure\, car il peut être plus délicat d'intégrer des parties déjà bi
- en entamées.</i><br>\n\n<b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\
- , 33440 Ambarès-et-Lagrave (à côté de l'église) — <a href="https://maps.app
- .goo.gl/YstssZtc6VkKWP8aA">Voir sur Google Maps</a><br>\n\n<b>Principe :</b
- > Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut faire découvr
- ir. Vous pouvez consulter les ludothèques des adhérents sur <a href="https:
- //www.myludo.fr/#!/profil/claude-69807/friends">MyLudo</a>.<br>\n\n<b>Parti
- cipation :</b> <strong>Gratuit</strong> pour votre première séance de décou
- verte ! Ensuite\, adhésion annuelle de <strong>5 €</strong> pour les plus d
- e 8 ans (valable un an de date à date)\, possible sur <a href="https://www.
- helloasso.com/associations/le-douzieme-jeu">HelloAsso</a>. L'adhésion perme
- t d'avoir 10 % de réduction dans nos boutiques partenaires.<br>\n\n<b>Age :
- </b> Déconseillé aux moins de 9 ans en raison de l'heure tardive. Moins de 
- 12 ans obligatoirement accompagnés.<br>\n\n<b>Besoin d'infos ?</b> Contacte
- z-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com
- /p/Le-12e-jeu-61589676959777/">page Facebook</a>.</p>\n\n\n<p>Pensez à véri
- fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
- https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">A
- genda Le 12e Jeu</a></p>
-LAST-MODIFIED:20261124T080000Z
-LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:1
-STATUS:CONFIRMED
-SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-DTSTART:20270425T120000Z
-DTEND:20270425T150000Z
-DTSTAMP:20261209T174435Z
-UID:75j3gphl69hj8b9h60qjcb9k6lgjcbb1cgsm4bb56grjgpb1coo3ee3568@google.com
-CREATED:20261124T084316Z
-DESCRIPTION:<p><strong>Après-midi Jeux de société - Le 12ème Jeu</strong></
- p>\n\n<p>Rejoignez-nous pour notre après midi jeux dans une ambiance famili
- ale\,chaleureuse\, conviviale et ouverte à tous !</p>\n\n<p><b>Horaire :</b
- > À partir de 14h00. <br>\n<b>Lieu :</b> Salle du Hameau de Marsillon\, 2 H
- ameau de la Clairière\, 33440 Ambarès-et-Lagrave <a href="https://www.googl
- e.com/maps/search/2+Hameau+de+la+Clairi%C3%A8re\,+33440+AMBARES?entry=gmail
- &source=g">Voir sur Google Maps</a><br>\n<b>Principe :</b> Viens jouer\, av
- ec ou sans jeu ! Chacun amène ce qu'il veut faire découvrir. Vous pouvez co
- nsulter les ludothèques des adhérents sur <a href="https://www.myludo.fr/#!
- /profil/claude-69807/friends">MyLudo</a>.<br>\n<b>Participation :</b> <stro
- ng>Gratuit</strong> pour votre première séance de découverte ! Ensuite\, ad
- hésion annuelle de <strong>5 €</strong> pour les plus de 8 ans (valable un 
- an de date à date)\, possible sur <a href="https://www.helloasso.com/associ
- ations/le-douzieme-jeu">HelloAsso</a>. L'adhésion permet d'avoir 10 % de ré
- duction dans nos boutiques partenaires.<br>\n<b>Age :</b> Moins de 12 ans o
- bligatoirement accompagnés.<br>\n<b>Besoin d'infos ?</b> Contactez-nous au 
- 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-12e-
- jeu-61589676959777/">page Facebook</a>.</p>\n\n<p>Pensez à vérifier l'agend
- a en ligne pour confirmer les horaires et les dates : <a href="https://cale
- ndar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">Agenda Le 12e
-  Jeu</a></p>
-LAST-MODIFIED:20261124T084316Z
-LOCATION:2 Ham. de la Clairière\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:0
-STATUS:CONFIRMED
-SUMMARY:Après-midi jeux de société à partir de 14h avec le 12eme jeu
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-DTSTART:20261206T130000Z
-DTEND:20261206T160000Z
-DTSTAMP:20261209T174435Z
-UID:6pijcc9jcgp3ab9o6cq68b9kc4sm6b9o6cojgbb66ksj0c9j6hi64d34cc@google.com
-CREATED:20261124T075051Z
-DESCRIPTION:<p><strong>Après-midi Jeux de société - Le 12ème Jeu</strong></
- p><p>Rejoignez-nous pour notre après midi jeux dans une ambiance familiale\
- , chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire :</b> À par
- tir de 14h00. <br><br><b>Lieu :</b> Salle du Hameau de Marsillon\, En face 
- du 38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave <a href="https://ma
- ps.app.goo.gl/MR2JsqJmtMJGyRUb6" target="_blank">Voir sur Google Maps</a><b
- r><br><b>Principe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu
- 'il veut faire découvrir. Vous pouvez consulter les ludothèques des adhéren
- ts sur <a href="https://www.myludo.fr/#!/profil/claude-69807/friends" targe
- t="_blank">MyLudo</a>.<br><br><b>Participation :</b> <strong>Gratuit</stron
- g> pour votre première séance de découverte ! Ensuite\, adhésion annuelle d
- e <strong>5 €</strong> pour les plus de 8 ans (valable un an de date à date
- )\, possible sur <a href="https://www.helloasso.com/associations/le-douziem
- e-jeu" target="_blank">HelloAsso</a>. L'adhésion permet d'avoir 10 % de réd
- uction dans nos boutiques partenaires.<br><br><b>Age :</b> Moins de 12 ans 
- obligatoirement accompagnés.<br><br><b>Besoin d'infos ?</b> Contactez-nous 
- au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-1
- 2e-jeu-61589676959777/" target="_blank">page Facebook</a>.</p><br><br><p>Pe
- nsez à vérifier l'agenda en ligne pour confirmer les horaires et les dates 
- : <a href="https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWF
- pbC5jb20" target="_blank">Agenda Le 12e Jeu</a></p>
-LAST-MODIFIED:20261204T132725Z
-LOCATION:38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:0
-STATUS:CONFIRMED
-SUMMARY:Après-midi jeux de société à partir de 14h avec le 12eme jeu
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-DTSTART;TZID=Europe/Paris:20270205T190000
-DTEND;TZID=Europe/Paris:20270205T220000
-RRULE:FREQ=MONTHLY;WKST=MO;UNTIL=20270508T215959Z;INTERVAL=1;BYDAY=1FR
-DTSTAMP:20261209T174435Z
-UID:ccq64p1m6oqj0bb46orm8b9kchh3ab9o71h3ab9m69hj4e9k6dj66pj56c@google.com
-CREATED:20261119T123648Z
-DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p>\n
- \n\n<p>Rejoignez-nous pour notre soirée jeux des premiers vendredis du mois
-  dans une ambiance chaleureuse\, conviviale et ouverte à tous !</p>\n\n\n<p
- ><b>Horaire :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriv
- er à l'heure\, car il peut être plus délicat d'intégrer des parties déjà bi
- en entamées.</i><br>\n\n<b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\
- , 33440 Ambarès-et-Lagrave (à côté de l'église) — <a href="https://maps.app
- .goo.gl/YstssZtc6VkKWP8aA">Voir sur Google Maps</a><br>\n\n<b>Principe :</b
- > Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut faire découvr
- ir. Vous pouvez consulter les ludothèques des adhérents sur <a href="https:
- //www.myludo.fr/#!/profil/claude-69807/friends">MyLudo</a>.<br>\n\n<b>Parti
- cipation :</b> <strong>Gratuit</strong> pour votre première séance de décou
- verte ! Ensuite\, adhésion annuelle de <strong>5 €</strong> pour les plus d
- e 8 ans (valable un an de date à date)\, possible sur <a href="https://www.
- helloasso.com/associations/le-douzieme-jeu">HelloAsso</a>. L'adhésion perme
- t d'avoir 10 % de réduction dans nos boutiques partenaires.<br>\n\n<b>Age :
- </b> Déconseillé aux moins de 9 ans en raison de l'heure tardive. Moins de 
- 12 ans obligatoirement accompagnés.<br>\n\n<b>Besoin d'infos ?</b> Contacte
- z-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com
- /p/Le-12e-jeu-61589676959777/">page Facebook</a>.</p>\n\n\n<p>Pensez à véri
- fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
- https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">A
- genda Le 12e Jeu</a></p>
-LAST-MODIFIED:20261124T075931Z
-LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:0
-STATUS:CONFIRMED
-SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 DTSTART;TZID=America/Puerto_Rico:20270112T190000
 DTEND;TZID=America/Puerto_Rico:20270112T220000
-RRULE:FREQ=WEEKLY;WKST=MO;UNTIL=20270126T035959Z;INTERVAL=2;BYDAY=TU
-DTSTAMP:20261209T174435Z
-UID:clj66ohm69imab9kchh62b9k65h30b9ocpi3cbb1c4p68chlcph3cp9mc8@google.com
-CREATED:20261120T232111Z
-DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p><p
- >Rejoignez-nous pour notre soirée jeux du mardis des semaines impaires dans
-  une ambiance chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire
-  :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriver à l'heur
- e\, car il peut être plus délicat d'intégrer des parties déjà bien entamées
- .</i><br><br><b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\, 33440 Amb
- arès-et-Lagrave (à côté de l'église) — <a href="https://maps.app.goo.gl/xaE
- gZemrVWAVPKyz9" target="_blank"><u>Voir sur Google Maps</u></a><br><br><b>P
- rincipe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut f
- aire découvrir. Vous pouvez consulter les ludothèques des adhérents sur <a 
- href="https://www.myludo.fr/#!/profil/claude-69807/friends" target="_blank"
- ><u>MyLudo</u></a>.<br><br><b>Participation :</b> <strong>Gratuit</strong> 
- pour votre première séance de découverte ! Ensuite\, adhésion annuelle de <
- strong>5 €</strong> pour les plus de 8 ans (valable un an de date à date)\,
-  possible sur <a href="https://www.helloasso.com/associations/le-douzieme-j
- eu" target="_blank"><u>HelloAsso</u></a>. L'adhésion permet d'avoir 10 % de
-  réduction dans nos boutiques partenaires.<br><br><b>Age :</b> Déconseillé 
- aux moins de 9 ans en raison de l'heure tardive. Moins de 12 ans obligatoir
- ement accompagnés.<br><br><b>Besoin d'infos ?</b> Contactez-nous au 06 79 1
- 0 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-12e-jeu-615
- 89676959777/" target="_blank"><u>page Facebook</u></a>.</p><p>Pensez à véri
- fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
- https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20" t
- arget="_blank"><u>Agenda Le 12e Jeu</u></a></p>
-LAST-MODIFIED:20261204T141924Z
-LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:1
-STATUS:CONFIRMED
-SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-DTSTART:20270124T130000Z
-DTEND:20270124T160000Z
-DTSTAMP:20261209T174435Z
-UID:ckr68c1l6pj3ibb66oq3eb9k6gr34b9pcosjebb375ij8p9h70sjce1ncg@google.com
-CREATED:20261124T083338Z
-DESCRIPTION:<p><strong>Après-midi Jeux de société - Le 12ème Jeu</strong></
- p><p>Rejoignez-nous pour notre après midi jeux dans une ambiance familiale\
- ,chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire :</b> À part
- ir de 14h00.<br><br><b>Lieu :</b> Salle du Hameau de Marsillon\, En face du
-  38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave <a href="https://maps
- .app.goo.gl/MR2JsqJmtMJGyRUb6" target="_blank"><u>Voir sur Google Maps</u><
- /a><br><br><b>Principe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène 
- ce qu'il veut faire découvrir. Vous pouvez consulter les ludothèques des ad
- hérents sur <a href="https://www.myludo.fr/#!/profil/claude-69807/friends" 
- target="_blank"><u>MyLudo</u></a>.<br><br><b>Participation :</b> <strong>Gr
- atuit</strong> pour votre première séance de découverte ! Ensuite\, adhésio
- n annuelle de <strong>5 €</strong> pour les plus de 8 ans (valable un an de
-  date à date)\, possible sur <a href="https://www.helloasso.com/association
- s/le-douzieme-jeu" target="_blank"><u>HelloAsso</u></a>. L'adhésion permet 
- d'avoir 10 % de réduction dans nos boutiques partenaires.<br><br><b>Age :</
- b> Moins de 12 ans obligatoirement accompagnés.<br><br><b>Besoin d'infos ?<
- /b> Contactez-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.
- facebook.com/p/Le-12e-jeu-61589676959777/" target="_blank"><u>page Facebook
- </u></a>.</p><p>Pensez à vérifier l'agenda en ligne pour confirmer les hora
- ires et les dates : <a href="https://calendar.google.com/calendar/u/0?cid=b
- GUxMmVtZWpldUBnbWFpbC5jb20" target="_blank"><u>Agenda Le 12e Jeu</u></a></p
- >
-LAST-MODIFIED:20261204T132547Z
-LOCATION:38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:2
-STATUS:CONFIRMED
-SUMMARY:Après-midi jeux de société à partir de 14h avec le 12eme jeu
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-DTSTART;TZID=America/Puerto_Rico:20270112T190000
-DTEND;TZID=America/Puerto_Rico:20270112T220000
-DTSTAMP:20261209T174435Z
+DTSTAMP:20261210T192224Z
 UID:clj66ohm69imab9kchh62b9k65h30b9ocpi3cbb1c4p68chlcph3cp9mc8@google.com
 RECURRENCE-ID;TZID=America/Puerto_Rico:20270112T190000
 CREATED:20261120T232111Z
@@ -289,84 +75,77 @@ SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-DTSTART:20261201T180000Z
-DTEND:20261201T210000Z
-DTSTAMP:20261209T174435Z
-UID:6th66phg6kpj4b9kclj6cb9kcpj6ab9p6cq68bb56th3ceb36lhm4d9ocg@google.com
-CREATED:20261105T055833Z
-DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p>\n
- \n\n<p>Rejoignez-nous pour notre soirée jeux du mardis des semaines impaire
- s dans une ambiance chaleureuse\, conviviale et ouverte à tous !</p>\n\n\n<
- p><b>Horaire :</b> À partir de 19h00. <i>Conseil : il est préférable d'arri
- ver à l'heure\, car il peut être plus délicat d'intégrer des parties déjà b
- ien entamées.</i><br>\n\n<b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat
- \, 33440 Ambarès-et-Lagrave (à côté de l'église) — <a href="https://maps.ap
- p.goo.gl/xaEgZemrVWAVPKyz9">Voir sur Google Maps</a><br>\n\n<b>Principe :</
- b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut faire découv
- rir. Vous pouvez consulter les ludothèques des adhérents sur <a href="https
- ://www.myludo.fr/#!/profil/claude-69807/friends">MyLudo</a>.<br>\n\n<b>Part
- icipation :</b> <strong>Gratuit</strong> pour votre première séance de déco
- uverte ! Ensuite\, adhésion annuelle de <strong>5 €</strong> pour les plus 
- de 8 ans (valable un an de date à date)\, possible sur <a href="https://www
- .helloasso.com/associations/le-douzieme-jeu">HelloAsso</a>. L'adhésion perm
- et d'avoir 10 % de réduction dans nos boutiques partenaires.<br>\n\n<b>Age 
- :</b> Déconseillé aux moins de 9 ans en raison de l'heure tardive. Moins de
-  12 ans obligatoirement accompagnés.<br>\n\n<b>Besoin d'infos ?</b> Contact
- ez-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.co
- m/p/Le-12e-jeu-61589676959777/">page Facebook</a>.</p>\n\n\n<p>Pensez à vér
- ifier l'agenda en ligne pour confirmer les horaires et les dates : <a href=
- "https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">
- Agenda Le 12e Jeu</a></p>
-LAST-MODIFIED:20261124T091736Z
-LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:2
+DTSTART:20270425T120000Z
+DTEND:20270425T150000Z
+DTSTAMP:20261210T192224Z
+UID:75j3gphl69hj8b9h60qjcb9k6lgjcbb1cgsm4bb56grjgpb1coo3ee3568@google.com
+CREATED:20261124T084316Z
+DESCRIPTION:<p><strong>Après-midi Jeux de société - Le 12ème Jeu</strong></
+ p>\n\n<p>Rejoignez-nous pour notre après midi jeux dans une ambiance famili
+ ale\,chaleureuse\, conviviale et ouverte à tous !</p>\n\n<p><b>Horaire :</b
+ > À partir de 14h00. <br>\n<b>Lieu :</b> Salle du Hameau de Marsillon\, 2 H
+ ameau de la Clairière\, 33440 Ambarès-et-Lagrave <a href="https://www.googl
+ e.com/maps/search/2+Hameau+de+la+Clairi%C3%A8re\,+33440+AMBARES?entry=gmail
+ &source=g">Voir sur Google Maps</a><br>\n<b>Principe :</b> Viens jouer\, av
+ ec ou sans jeu ! Chacun amène ce qu'il veut faire découvrir. Vous pouvez co
+ nsulter les ludothèques des adhérents sur <a href="https://www.myludo.fr/#!
+ /profil/claude-69807/friends">MyLudo</a>.<br>\n<b>Participation :</b> <stro
+ ng>Gratuit</strong> pour votre première séance de découverte ! Ensuite\, ad
+ hésion annuelle de <strong>5 €</strong> pour les plus de 8 ans (valable un 
+ an de date à date)\, possible sur <a href="https://www.helloasso.com/associ
+ ations/le-douzieme-jeu">HelloAsso</a>. L'adhésion permet d'avoir 10 % de ré
+ duction dans nos boutiques partenaires.<br>\n<b>Age :</b> Moins de 12 ans o
+ bligatoirement accompagnés.<br>\n<b>Besoin d'infos ?</b> Contactez-nous au 
+ 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-12e-
+ jeu-61589676959777/">page Facebook</a>.</p>\n\n<p>Pensez à vérifier l'agend
+ a en ligne pour confirmer les horaires et les dates : <a href="https://cale
+ ndar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">Agenda Le 12e
+  Jeu</a></p>
+LAST-MODIFIED:20261124T084316Z
+LOCATION:2 Ham. de la Clairière\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:0
 STATUS:CONFIRMED
-SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
+SUMMARY:Après-midi jeux de société à partir de 14h avec le 12eme jeu
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-DTSTART;TZID=America/Puerto_Rico:20270126T190000
-DTEND;TZID=America/Puerto_Rico:20270126T220000
-RRULE:FREQ=WEEKLY;WKST=MO;COUNT=5;INTERVAL=2;BYDAY=TU
-DTSTAMP:20261209T174435Z
-UID:clj66ohm69imab9kchh62b9k65h30b9ocpi3cbb1c4p68chlcph3cp9mc8_R20270126T23
- 0000@google.com
-CREATED:20261120T232111Z
-DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p><p
- >Rejoignez-nous pour notre soirée jeux du mardis des semaines impaires dans
-  une ambiance chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire
-  :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriver à l'heur
- e\, car il peut être plus délicat d'intégrer des parties déjà bien entamées
- .</i><br><br><b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\, 33440 Amb
- arès-et-Lagrave (à côté de l'église) — <a href="https://maps.app.goo.gl/xaE
- gZemrVWAVPKyz9" target="_blank"><u>Voir sur Google Maps</u></a><br><br><b>P
- rincipe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut f
- aire découvrir. Vous pouvez consulter les ludothèques des adhérents sur <a 
- href="https://www.myludo.fr/#!/profil/claude-69807/friends" target="_blank"
- ><u>MyLudo</u></a>.<br><br><b>Participation :</b> <strong>Gratuit</strong> 
- pour votre première séance de découverte ! Ensuite\, adhésion annuelle de <
- strong>5 €</strong> pour les plus de 8 ans (valable un an de date à date)\,
-  possible sur <a href="https://www.helloasso.com/associations/le-douzieme-j
- eu" target="_blank"><u>HelloAsso</u></a>. L'adhésion permet d'avoir 10 % de
-  réduction dans nos boutiques partenaires.<br><br><b>Age :</b> Déconseillé 
- aux moins de 9 ans en raison de l'heure tardive. Moins de 12 ans obligatoir
- ement accompagnés.<br><br><b>Besoin d'infos ?</b> Contactez-nous au 06 79 1
- 0 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-12e-jeu-615
- 89676959777/" target="_blank"><u>page Facebook</u></a>.</p><p>Pensez à véri
- fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
- https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20" t
- arget="_blank"><u>Agenda Le 12e Jeu</u></a></p>
-LAST-MODIFIED:20261204T141924Z
-LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
-SEQUENCE:1
+DTSTART:20261206T130000Z
+DTEND:20261206T160000Z
+DTSTAMP:20261210T192224Z
+UID:6pijcc9jcgp3ab9o6cq68b9kc4sm6b9o6cojgbb66ksj0c9j6hi64d34cc@google.com
+CREATED:20261124T075051Z
+DESCRIPTION:<p><strong>Après-midi Jeux de société - Le 12ème Jeu</strong></
+ p><p>Rejoignez-nous pour notre après midi jeux dans une ambiance familiale\
+ , chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire :</b> À par
+ tir de 14h00. <br><br><b>Lieu :</b> Salle du Hameau de Marsillon\, En face 
+ du 38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave <a href="https://ma
+ ps.app.goo.gl/MR2JsqJmtMJGyRUb6" target="_blank">Voir sur Google Maps</a><b
+ r><br><b>Principe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu
+ 'il veut faire découvrir. Vous pouvez consulter les ludothèques des adhéren
+ ts sur <a href="https://www.myludo.fr/#!/profil/claude-69807/friends" targe
+ t="_blank">MyLudo</a>.<br><br><b>Participation :</b> <strong>Gratuit</stron
+ g> pour votre première séance de découverte ! Ensuite\, adhésion annuelle d
+ e <strong>5 €</strong> pour les plus de 8 ans (valable un an de date à date
+ )\, possible sur <a href="https://www.helloasso.com/associations/le-douziem
+ e-jeu" target="_blank">HelloAsso</a>. L'adhésion permet d'avoir 10 % de réd
+ uction dans nos boutiques partenaires.<br><br><b>Age :</b> Moins de 12 ans 
+ obligatoirement accompagnés.<br><br><b>Besoin d'infos ?</b> Contactez-nous 
+ au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-1
+ 2e-jeu-61589676959777/" target="_blank">page Facebook</a>.</p><br><br><p>Pe
+ nsez à vérifier l'agenda en ligne pour confirmer les horaires et les dates 
+ : <a href="https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWF
+ pbC5jb20" target="_blank">Agenda Le 12e Jeu</a></p>
+LAST-MODIFIED:20261204T132725Z
+LOCATION:38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:0
 STATUS:CONFIRMED
-SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
-TRANSP:TRANSPARENT
+SUMMARY:Après-midi jeux de société à partir de 14h avec le 12eme jeu
+TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 DTSTART:20261215T180000Z
 DTEND:20261215T210000Z
-DTSTAMP:20261209T174435Z
+DTSTAMP:20261210T192224Z
 UID:ccp34p3370o68b9l70pjab9k64qmab9p74rm4b9jc5ij0dpn74pjap9g70@google.com
 CREATED:20261124T085944Z
 DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p>\n
@@ -403,7 +182,7 @@ BEGIN:VEVENT
 DTSTART;TZID=Europe/Paris:20270221T140000
 DTEND;TZID=Europe/Paris:20270221T170000
 RRULE:FREQ=MONTHLY;WKST=MO;COUNT=2;INTERVAL=1;BYDAY=3SU
-DTSTAMP:20261209T174435Z
+DTSTAMP:20261210T192224Z
 UID:6cpm8cb2c9i64b9m6hhm8b9k6coj4bb2c8p32bb56cp3ie9oclgm6dhh6c@google.com
 CREATED:20261124T083717Z
 DESCRIPTION:<p><strong>Après-midi Jeux de société - Le 12ème Jeu</strong></
@@ -436,9 +215,48 @@ SUMMARY:Après-midi jeux de société à partir de 14h avec le 12eme jeu
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+DTSTART;TZID=America/Puerto_Rico:20270126T190000
+DTEND;TZID=America/Puerto_Rico:20270126T220000
+RRULE:FREQ=WEEKLY;WKST=MO;COUNT=5;INTERVAL=2;BYDAY=TU
+DTSTAMP:20261210T192224Z
+UID:clj66ohm69imab9kchh62b9k65h30b9ocpi3cbb1c4p68chlcph3cp9mc8_R20270126T23
+ 0000@google.com
+CREATED:20261120T232111Z
+DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p><p
+ >Rejoignez-nous pour notre soirée jeux du mardis des semaines impaires dans
+  une ambiance chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire
+  :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriver à l'heur
+ e\, car il peut être plus délicat d'intégrer des parties déjà bien entamées
+ .</i><br><br><b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\, 33440 Amb
+ arès-et-Lagrave (à côté de l'église) — <a href="https://maps.app.goo.gl/xaE
+ gZemrVWAVPKyz9" target="_blank"><u>Voir sur Google Maps</u></a><br><br><b>P
+ rincipe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut f
+ aire découvrir. Vous pouvez consulter les ludothèques des adhérents sur <a 
+ href="https://www.myludo.fr/#!/profil/claude-69807/friends" target="_blank"
+ ><u>MyLudo</u></a>.<br><br><b>Participation :</b> <strong>Gratuit</strong> 
+ pour votre première séance de découverte ! Ensuite\, adhésion annuelle de <
+ strong>5 €</strong> pour les plus de 8 ans (valable un an de date à date)\,
+  possible sur <a href="https://www.helloasso.com/associations/le-douzieme-j
+ eu" target="_blank"><u>HelloAsso</u></a>. L'adhésion permet d'avoir 10 % de
+  réduction dans nos boutiques partenaires.<br><br><b>Age :</b> Déconseillé 
+ aux moins de 9 ans en raison de l'heure tardive. Moins de 12 ans obligatoir
+ ement accompagnés.<br><br><b>Besoin d'infos ?</b> Contactez-nous au 06 79 1
+ 0 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-12e-jeu-615
+ 89676959777/" target="_blank"><u>page Facebook</u></a>.</p><p>Pensez à véri
+ fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
+ https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20" t
+ arget="_blank"><u>Agenda Le 12e Jeu</u></a></p>
+LAST-MODIFIED:20261204T141924Z
+LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:1
+STATUS:CONFIRMED
+SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
-DTSTAMP:20261209T174435Z
+DTSTAMP:20261210T192224Z
 UID:ckqmac9mcdgj0bb1c5j3eb9k60sj0b9o6tgj0bb3cks34cj26tgjaeb6c4@google.com
 CREATED:20261119T143206Z
 DESCRIPTION:Programme en cours de construction
@@ -448,5 +266,187 @@ SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:Festival grave de jeu 2eme édition
 TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Paris:20270205T190000
+DTEND;TZID=Europe/Paris:20270205T220000
+RRULE:FREQ=MONTHLY;WKST=MO;UNTIL=20270508T215959Z;INTERVAL=1;BYDAY=1FR
+DTSTAMP:20261210T192224Z
+UID:ccq64p1m6oqj0bb46orm8b9kchh3ab9o71h3ab9m69hj4e9k6dj66pj56c@google.com
+CREATED:20261119T123648Z
+DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p>\n
+ \n\n<p>Rejoignez-nous pour notre soirée jeux des premiers vendredis du mois
+  dans une ambiance chaleureuse\, conviviale et ouverte à tous !</p>\n\n\n<p
+ ><b>Horaire :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriv
+ er à l'heure\, car il peut être plus délicat d'intégrer des parties déjà bi
+ en entamées.</i><br>\n\n<b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\
+ , 33440 Ambarès-et-Lagrave (à côté de l'église) — <a href="https://maps.app
+ .goo.gl/YstssZtc6VkKWP8aA">Voir sur Google Maps</a><br>\n\n<b>Principe :</b
+ > Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut faire découvr
+ ir. Vous pouvez consulter les ludothèques des adhérents sur <a href="https:
+ //www.myludo.fr/#!/profil/claude-69807/friends">MyLudo</a>.<br>\n\n<b>Parti
+ cipation :</b> <strong>Gratuit</strong> pour votre première séance de décou
+ verte ! Ensuite\, adhésion annuelle de <strong>5 €</strong> pour les plus d
+ e 8 ans (valable un an de date à date)\, possible sur <a href="https://www.
+ helloasso.com/associations/le-douzieme-jeu">HelloAsso</a>. L'adhésion perme
+ t d'avoir 10 % de réduction dans nos boutiques partenaires.<br>\n\n<b>Age :
+ </b> Déconseillé aux moins de 9 ans en raison de l'heure tardive. Moins de 
+ 12 ans obligatoirement accompagnés.<br>\n\n<b>Besoin d'infos ?</b> Contacte
+ z-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com
+ /p/Le-12e-jeu-61589676959777/">page Facebook</a>.</p>\n\n\n<p>Pensez à véri
+ fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
+ https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">A
+ genda Le 12e Jeu</a></p>
+LAST-MODIFIED:20261124T075931Z
+LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261201T180000Z
+DTEND:20261201T210000Z
+DTSTAMP:20261210T192224Z
+UID:6th66phg6kpj4b9kclj6cb9kcpj6ab9p6cq68bb56th3ceb36lhm4d9ocg@google.com
+CREATED:20261105T055833Z
+DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p>\n
+ \n\n<p>Rejoignez-nous pour notre soirée jeux du mardis des semaines impaire
+ s dans une ambiance chaleureuse\, conviviale et ouverte à tous !</p>\n\n\n<
+ p><b>Horaire :</b> À partir de 19h00. <i>Conseil : il est préférable d'arri
+ ver à l'heure\, car il peut être plus délicat d'intégrer des parties déjà b
+ ien entamées.</i><br>\n\n<b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat
+ \, 33440 Ambarès-et-Lagrave (à côté de l'église) — <a href="https://maps.ap
+ p.goo.gl/xaEgZemrVWAVPKyz9">Voir sur Google Maps</a><br>\n\n<b>Principe :</
+ b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut faire découv
+ rir. Vous pouvez consulter les ludothèques des adhérents sur <a href="https
+ ://www.myludo.fr/#!/profil/claude-69807/friends">MyLudo</a>.<br>\n\n<b>Part
+ icipation :</b> <strong>Gratuit</strong> pour votre première séance de déco
+ uverte ! Ensuite\, adhésion annuelle de <strong>5 €</strong> pour les plus 
+ de 8 ans (valable un an de date à date)\, possible sur <a href="https://www
+ .helloasso.com/associations/le-douzieme-jeu">HelloAsso</a>. L'adhésion perm
+ et d'avoir 10 % de réduction dans nos boutiques partenaires.<br>\n\n<b>Age 
+ :</b> Déconseillé aux moins de 9 ans en raison de l'heure tardive. Moins de
+  12 ans obligatoirement accompagnés.<br>\n\n<b>Besoin d'infos ?</b> Contact
+ ez-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.co
+ m/p/Le-12e-jeu-61589676959777/">page Facebook</a>.</p>\n\n\n<p>Pensez à vér
+ ifier l'agenda en ligne pour confirmer les horaires et les dates : <a href=
+ "https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">
+ Agenda Le 12e Jeu</a></p>
+LAST-MODIFIED:20261124T091736Z
+LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:2
+STATUS:CONFIRMED
+SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Puerto_Rico:20270112T190000
+DTEND;TZID=America/Puerto_Rico:20270112T220000
+RRULE:FREQ=WEEKLY;WKST=MO;UNTIL=20270126T035959Z;INTERVAL=2;BYDAY=TU
+DTSTAMP:20261210T192224Z
+UID:clj66ohm69imab9kchh62b9k65h30b9ocpi3cbb1c4p68chlcph3cp9mc8@google.com
+CREATED:20261120T232111Z
+DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p><p
+ >Rejoignez-nous pour notre soirée jeux du mardis des semaines impaires dans
+  une ambiance chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire
+  :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriver à l'heur
+ e\, car il peut être plus délicat d'intégrer des parties déjà bien entamées
+ .</i><br><br><b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\, 33440 Amb
+ arès-et-Lagrave (à côté de l'église) — <a href="https://maps.app.goo.gl/xaE
+ gZemrVWAVPKyz9" target="_blank"><u>Voir sur Google Maps</u></a><br><br><b>P
+ rincipe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut f
+ aire découvrir. Vous pouvez consulter les ludothèques des adhérents sur <a 
+ href="https://www.myludo.fr/#!/profil/claude-69807/friends" target="_blank"
+ ><u>MyLudo</u></a>.<br><br><b>Participation :</b> <strong>Gratuit</strong> 
+ pour votre première séance de découverte ! Ensuite\, adhésion annuelle de <
+ strong>5 €</strong> pour les plus de 8 ans (valable un an de date à date)\,
+  possible sur <a href="https://www.helloasso.com/associations/le-douzieme-j
+ eu" target="_blank"><u>HelloAsso</u></a>. L'adhésion permet d'avoir 10 % de
+  réduction dans nos boutiques partenaires.<br><br><b>Age :</b> Déconseillé 
+ aux moins de 9 ans en raison de l'heure tardive. Moins de 12 ans obligatoir
+ ement accompagnés.<br><br><b>Besoin d'infos ?</b> Contactez-nous au 06 79 1
+ 0 50 45 ou visitez notre <a href="https://www.facebook.com/p/Le-12e-jeu-615
+ 89676959777/" target="_blank"><u>page Facebook</u></a>.</p><p>Pensez à véri
+ fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
+ https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20" t
+ arget="_blank"><u>Agenda Le 12e Jeu</u></a></p>
+LAST-MODIFIED:20261204T141924Z
+LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:1
+STATUS:CONFIRMED
+SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270124T130000Z
+DTEND:20270124T160000Z
+DTSTAMP:20261210T192224Z
+UID:ckr68c1l6pj3ibb66oq3eb9k6gr34b9pcosjebb375ij8p9h70sjce1ncg@google.com
+CREATED:20261124T083338Z
+DESCRIPTION:<p><strong>Après-midi Jeux de société - Le 12ème Jeu</strong></
+ p><p>Rejoignez-nous pour notre après midi jeux dans une ambiance familiale\
+ ,chaleureuse\, conviviale et ouverte à tous !</p><p><b>Horaire :</b> À part
+ ir de 14h00.<br><br><b>Lieu :</b> Salle du Hameau de Marsillon\, En face du
+  38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave <a href="https://maps
+ .app.goo.gl/MR2JsqJmtMJGyRUb6" target="_blank"><u>Voir sur Google Maps</u><
+ /a><br><br><b>Principe :</b> Viens jouer\, avec ou sans jeu ! Chacun amène 
+ ce qu'il veut faire découvrir. Vous pouvez consulter les ludothèques des ad
+ hérents sur <a href="https://www.myludo.fr/#!/profil/claude-69807/friends" 
+ target="_blank"><u>MyLudo</u></a>.<br><br><b>Participation :</b> <strong>Gr
+ atuit</strong> pour votre première séance de découverte ! Ensuite\, adhésio
+ n annuelle de <strong>5 €</strong> pour les plus de 8 ans (valable un an de
+  date à date)\, possible sur <a href="https://www.helloasso.com/association
+ s/le-douzieme-jeu" target="_blank"><u>HelloAsso</u></a>. L'adhésion permet 
+ d'avoir 10 % de réduction dans nos boutiques partenaires.<br><br><b>Age :</
+ b> Moins de 12 ans obligatoirement accompagnés.<br><br><b>Besoin d'infos ?<
+ /b> Contactez-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.
+ facebook.com/p/Le-12e-jeu-61589676959777/" target="_blank"><u>page Facebook
+ </u></a>.</p><p>Pensez à vérifier l'agenda en ligne pour confirmer les hora
+ ires et les dates : <a href="https://calendar.google.com/calendar/u/0?cid=b
+ GUxMmVtZWpldUBnbWFpbC5jb20" target="_blank"><u>Agenda Le 12e Jeu</u></a></p
+ >
+LAST-MODIFIED:20261204T132547Z
+LOCATION:38 Av. Georges Clemenceau\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:2
+STATUS:CONFIRMED
+SUMMARY:Après-midi jeux de société à partir de 14h avec le 12eme jeu
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270108T180000Z
+DTEND:20270108T210000Z
+DTSTAMP:20261210T192224Z
+UID:6ss66dr1cdim4b9k6gr6ab9k6cs32bb270q6ab9ic8o36dj371hjee9p6c@google.com
+CREATED:20261119T115041Z
+DESCRIPTION:<p><strong>Soirée Jeux de société - Le 12ème Jeu</strong></p>\n
+ \n\n<p>Rejoignez-nous pour notre soirée jeux des premiers vendredis du mois
+  dans une ambiance chaleureuse\, conviviale et ouverte à tous !</p>\n\n\n<p
+ ><b>Horaire :</b> À partir de 19h00. <i>Conseil : il est préférable d'arriv
+ er à l'heure\, car il peut être plus délicat d'intégrer des parties déjà bi
+ en entamées.</i><br>\n\n<b>Lieu :</b> Vieille Halle\, 58 rue Edmond Faulat\
+ , 33440 Ambarès-et-Lagrave (à côté de l'église) — <a href="https://maps.app
+ .goo.gl/YstssZtc6VkKWP8aA">Voir sur Google Maps</a><br>\n\n<b>Principe :</b
+ > Viens jouer\, avec ou sans jeu ! Chacun amène ce qu'il veut faire découvr
+ ir. Vous pouvez consulter les ludothèques des adhérents sur <a href="https:
+ //www.myludo.fr/#!/profil/claude-69807/friends">MyLudo</a>.<br>\n\n<b>Parti
+ cipation :</b> <strong>Gratuit</strong> pour votre première séance de décou
+ verte ! Ensuite\, adhésion annuelle de <strong>5 €</strong> pour les plus d
+ e 8 ans (valable un an de date à date)\, possible sur <a href="https://www.
+ helloasso.com/associations/le-douzieme-jeu">HelloAsso</a>. L'adhésion perme
+ t d'avoir 10 % de réduction dans nos boutiques partenaires.<br>\n\n<b>Age :
+ </b> Déconseillé aux moins de 9 ans en raison de l'heure tardive. Moins de 
+ 12 ans obligatoirement accompagnés.<br>\n\n<b>Besoin d'infos ?</b> Contacte
+ z-nous au 06 79 10 50 45 ou visitez notre <a href="https://www.facebook.com
+ /p/Le-12e-jeu-61589676959777/">page Facebook</a>.</p>\n\n\n<p>Pensez à véri
+ fier l'agenda en ligne pour confirmer les horaires et les dates : <a href="
+ https://calendar.google.com/calendar/u/0?cid=bGUxMmVtZWpldUBnbWFpbC5jb20">A
+ genda Le 12e Jeu</a></p>
+LAST-MODIFIED:20261124T080000Z
+LOCATION:58 Rue Edmond Faulat\, 33440 Ambarès-et-Lagrave\, France
+SEQUENCE:1
+STATUS:CONFIRMED
+SUMMARY:Soirée jeu de société à partir de 19h00 avec le 12eme jeu
+TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR
