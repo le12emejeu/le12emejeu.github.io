@@ -52,6 +52,11 @@
             --yellow: #f57c00;
             --purple: #7b1fa2;
             --dark: #2c3e50;
+            --response-going: #dcfce7;
+            --response-maybe: #ffedd5;
+            --response-absent: #fee2e2;
+            --response-unanswered: #dbeafe;
+            --response-unknown: #f1f5f9;
         }
 
         body {
@@ -333,17 +338,15 @@
             height: 12px;
             border-radius: 4px;
             display: inline-block;
+            border: 1px solid #94a3b8;
+            box-sizing: border-box;
         }
 
-        .legend-dot.evening {
-            background-color: #0288d1;
-            border: 1px solid #01579b;
-        }
-
-        .legend-dot.sunday {
-            background-color: #f57c00;
-            border: 1px solid #c2410c;
-        }
+        .legend-dot.going { background-color: var(--response-going); }
+        .legend-dot.maybe { background-color: var(--response-maybe); }
+        .legend-dot.absent { background-color: var(--response-absent); }
+        .legend-dot.unanswered { background-color: var(--response-unanswered); }
+        .legend-dot.unknown { background-color: var(--response-unknown); }
 
         .calendar-wrapper {
             position: relative;
@@ -357,6 +360,85 @@
             text-align: left;
             min-height: 260px;
         }
+
+        .upcoming-events {
+            margin: 18px 0;
+            padding: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #fff;
+            text-align: left;
+        }
+
+        .upcoming-events h3 { margin: 0 0 10px; }
+        .upcoming-summary { padding: 9px; background: #e0f2f1; border-radius: 6px; }
+        .planning-list { display: grid; gap: 12px; }
+        .planning-event { margin: 0; }
+        .planning-event-date { margin: 0 0 6px; color: #00695c; }
+        .planning-event-title { margin: 0 0 8px; }
+        .planning-event-count { margin: 0; }
+        .planning-event details { margin-top: 8px; }
+        .planning-event summary { cursor: pointer; color: #1565c0; }
+        .planning-event details p { margin: 6px 0; }
+        .planning-view .fc .fc-view-harness,
+        .planning-view .fc .fc-toolbar-chunk:first-child,
+        .planning-view .fc .fc-toolbar-chunk:nth-child(2) { display: none; }
+        .planning-view .fc .fc-header-toolbar { justify-content: center; }
+        .planning-profile { margin-bottom: 12px; }
+        .participation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+        .upcoming-events button.action {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 6px;
+            background: #00897b;
+            color: white;
+            cursor: pointer;
+            font: inherit;
+        }
+        .upcoming-events .participation-actions button.action { background: #1565c0; }
+        .upcoming-events .participation-actions button.action:hover:not(:disabled) { background: #0d47a1; }
+        .upcoming-events .participation-actions button[aria-pressed="false"] { background: #dbeafe; color: #123b70; }
+        .upcoming-events .participation-actions button[aria-pressed="false"]:hover:not(:disabled) { background: #bfdbfe; }
+        .upcoming-events .participation-actions button[aria-pressed="true"] { background: #1565c0; color: #fff; }
+        .upcoming-events button:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
+        .upcoming-events button:disabled { opacity: 0.55; cursor: not-allowed; }
+        .participation-message { color: #9a3412; }
+        .participant-name-display {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #1565c0;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .nickname-dialog {
+            width: min(420px, calc(100% - 32px));
+            padding: 22px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            color: #1e293b;
+        }
+        .nickname-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+        .nickname-dialog h3 { margin-top: 0; }
+        .nickname-dialog label, .nickname-dialog input { display: block; width: 100%; }
+        .nickname-dialog input { box-sizing: border-box; margin-top: 6px; padding: 9px; font: inherit; }
+        .nickname-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+        .nickname-dialog button {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font: inherit;
+        }
+        #nickname-cancel { background: #e2e8f0; color: #1e293b; }
+        #nickname-save { background: #1565c0; color: #fff; }
+        .nickname-dialog button:disabled { opacity: 0.55; cursor: not-allowed; }
+        .nickname-status { min-height: 1.4em; color: #9a3412; }
+        .recurrence-dialog { width: min(460px, calc(100% - 32px)); padding: 22px; border: 1px solid #cbd5e1; border-radius: 12px; }
+        .recurrence-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+        .recurrence-dialog button { display: block; margin: 8px 0; padding: 8px 12px; font: inherit; cursor: pointer; }
 
         .fc {
             --fc-button-bg-color: #00897b;
@@ -401,9 +483,9 @@
         }
 
         .fc .fc-daygrid-event {
-            background-color: #0288d1;
-            border: 1px solid #01579b;
-            color: #ffffff;
+            background-color: var(--response-unanswered);
+            border: 1px solid #93c5fd;
+            color: #123b70;
             padding: 3px 6px;
             border-radius: 6px;
             font-weight: 600;
@@ -412,15 +494,15 @@
             transition: transform 0.15s ease, filter 0.15s ease;
         }
 
-        .fc .fc-daygrid-event.fc-event-sunday {
-            background-color: #f57c00;
-            border: 1px solid #c2410c;
-            color: #ffffff;
-        }
-
-        .fc .fc-list-event.fc-event-sunday .fc-list-event-dot {
-            border-color: #f57c00;
-        }
+        .fc .fc-daygrid-event.fc-response-going { background-color: var(--response-going); border-color: #86efac; color: #14532d; }
+        .fc .fc-daygrid-event.fc-response-maybe { background-color: var(--response-maybe); border-color: #fdba74; color: #7c2d12; }
+        .fc .fc-daygrid-event.fc-response-absent { background-color: var(--response-absent); border-color: #fca5a5; color: #7f1d1d; }
+        .fc .fc-daygrid-event.fc-response-unknown { background-color: var(--response-unknown); border-color: #cbd5e1; color: #334155; }
+        .fc .fc-list-event .fc-list-event-dot { border-color: #0288d1; }
+        .fc .fc-list-event.fc-response-going .fc-list-event-dot { border-color: #16803c; }
+        .fc .fc-list-event.fc-response-maybe .fc-list-event-dot { border-color: #d97706; }
+        .fc .fc-list-event.fc-response-absent .fc-list-event-dot { border-color: #c62828; }
+        .fc .fc-list-event.fc-response-unknown .fc-list-event-dot { border-color: #64748b; }
 
         .fc .fc-daygrid-event:hover,
         .fc .fc-list-event:hover {
@@ -430,38 +512,24 @@
 
         .fc .fc-daygrid-event .fc-event-main,
         .fc .fc-daygrid-event .fc-event-time {
-            color: #ffffff;
+            color: inherit;
         }
 
         .fc .fc-list-event-title {
             font-weight: 600;
             color: var(--dark);
+            width: 100%;
         }
+        .fc .fc-list-event-time, .fc .fc-list-event-graphic { width: 1%; white-space: nowrap; }
 
-        .fc .fc-daygrid-event.fc-event-highlight {
-            background-color: #e53935 !important;
-            border: 2px solid #991b1b !important;
-            color: #ffffff !important;
-            box-shadow: 0 3px 10px rgba(229, 57, 53, 0.35);
+        .fc .fc-event-selected {
+            outline: 3px solid #c40000;
+            outline-offset: -1px;
+            position: relative;
+            z-index: 1;
         }
-
-        .fc .fc-list-event.fc-event-highlight td {
-            background-color: #fef2f2 !important;
-            font-weight: 700;
-        }
-
-        .fc .fc-daygrid-day.fc-day-highlight {
-            background-color: #fef2f2 !important;
-        }
-
-        .fc .fc-daygrid-day.fc-day-highlight .fc-daygrid-day-number {
-            background-color: #e53935;
-            color: #ffffff;
-            border-radius: 999px;
-            padding: 2px 7px;
-            font-weight: 700;
-            margin: 4px;
-        }
+        .fc .fc-event-selected::after { background: transparent; }
+        .fc .fc-event-selected:hover { filter: none; }
 
         @media (max-width: 599px) {
             .content-padding {
@@ -515,142 +583,6 @@
             }
         }
 
-        .event-modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(3px);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .event-modal-backdrop.open {
-            display: flex;
-        }
-
-        .event-modal {
-            background: #ffffff;
-            width: 100%;
-            max-width: 540px;
-            border-radius: 20px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-            overflow: hidden;
-            border: 2px solid #e2e8f0;
-            animation: modalFadeIn 0.18s ease-out;
-        }
-
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: translateY(10px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .event-modal-header {
-            background: linear-gradient(135deg, #00897b, #0288d1);
-            color: #ffffff;
-            padding: 16px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .event-modal-header.sunday {
-            background: linear-gradient(135deg, #f57c00, #ea580c);
-        }
-
-        .event-modal-header.highlight {
-            background: linear-gradient(135deg, #e53935, #c62828);
-        }
-
-        .event-modal-title {
-            margin: 0;
-            font-size: 1.25rem;
-            line-height: 1.3;
-        }
-
-        .event-modal-close {
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            color: #ffffff;
-            font-size: 1.3rem;
-            line-height: 1;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .event-modal-close:hover {
-            background: rgba(255, 255, 255, 0.35);
-        }
-
-        .event-modal-body {
-            padding: 20px;
-            color: var(--dark);
-            font-size: 0.98rem;
-            line-height: 1.55;
-            max-height: 70vh;
-            overflow-y: auto;
-        }
-
-        .event-modal-meta {
-            background: #f1f5f9;
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 14px;
-            font-size: 0.95rem;
-        }
-
-        .event-modal-meta div + div {
-            margin-top: 6px;
-        }
-
-        .event-modal-desc {
-            word-break: break-word;
-            color: #334155;
-        }
-
-        .event-modal-desc p {
-            margin: 0 0 10px;
-        }
-
-        .event-modal-desc p:last-child {
-            margin-bottom: 0;
-        }
-
-        .event-modal-desc ul,
-        .event-modal-desc ol {
-            margin: 8px 0 12px;
-            padding-left: 20px;
-        }
-
-        .event-modal-desc li {
-            margin-bottom: 6px;
-        }
-
-        .event-modal-desc li > p {
-            margin: 0;
-        }
-
-        .event-modal-desc a {
-            color: #0d9488;
-            font-weight: 600;
-            text-decoration: none;
-            border-bottom: 1px dashed #0d9488;
-        }
-
-        .event-modal-desc a:hover {
-            color: var(--red);
-            border-bottom-color: var(--red);
-        }
-
         footer {
             text-align: center;
             font-size: 0.85rem;
@@ -678,7 +610,7 @@
         </div>
 
         <div class="content-padding">
-            <h1>Soirées &amp; Dimanches Jeux de société - Le 12ème Jeu</h1>
+            <h1>Soirées &amp; Dimanches Jeux de société</h1>
             <p class="intro-text">
                 Rejoignez-nous dans une ambiance chaleureuse, conviviale, sympathique et ouverte à tous !
             </p>
@@ -751,340 +683,67 @@
                     </div>
                 </div>
                 <p style="font-size: 0.9rem; margin-top: 0; margin-bottom: 10px; color: #64748b;">Pensez à vérifier l'agenda pour confirmer les dates et horaires ! Cliquez sur une date pour voir les détails.</p>
-                <div class="calendar-legend" aria-label="Légende du calendrier">
-                    <span class="legend-item"><span class="legend-dot evening"></span>Soirées jeux (dès 19h)</span>
-                    <span class="legend-item"><span class="legend-dot sunday"></span>Dimanche jeu (14h–17h)</span>
+                <div class="calendar-legend" aria-label="Vos réponses aux événements">
+                    <span class="legend-item"><span class="legend-dot going"></span>Je viens</span>
+                    <span class="legend-item"><span class="legend-dot maybe"></span>Peut-être</span>
+                    <span class="legend-item"><span class="legend-dot absent"></span>Absent</span>
+                    <span class="legend-item"><span class="legend-dot unanswered"></span>Pas répondu</span>
+                    <span class="legend-item"><span class="legend-dot unknown"></span>État indisponible</span>
                 </div>
                 <div class="calendar-wrapper">
                     <div id="fullcalendar-agenda">Chargement du calendrier...</div>
+                    <div id="planning-view" hidden>
+                        <div class="planning-profile" id="planning-profile"></div>
+                        <div class="planning-list" id="planning-list"></div>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Fenêtre modale détail d'événement -->
-    <div id="event-modal-backdrop" class="event-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
-        <div class="event-modal">
-            <div id="event-modal-header" class="event-modal-header">
-                <h3 id="event-modal-title" class="event-modal-title"></h3>
-                <button id="event-modal-close" class="event-modal-close" aria-label="Fermer">&times;</button>
-            </div>
-            <div class="event-modal-body">
-                <div class="event-modal-meta">
-                    <div id="event-modal-datetime"></div>
-                    <div id="event-modal-location" style="display: none;"></div>
-                </div>
-                <div id="event-modal-desc" class="event-modal-desc"></div>
+                <section class="upcoming-events" id="upcoming-events" aria-labelledby="upcoming-title">
+                    <h3 id="upcoming-title">Prochains événements</h3>
+                    <p>Sélectionnez un événement dans l'agenda pour voir le détail.</p>
+                    <p id="agenda-status" role="status">Chargement des événements…</p>
+                    <div id="upcoming-event" hidden>
+                        <p class="upcoming-summary">
+                            <strong id="event-datetime"></strong> — <span id="event-title"></span><br>
+                            <span id="event-count"></span><span id="event-participants"></span>
+                        </p>
+                        <div id="participation-actions" class="participation-actions"></div>
+                        <div id="participant-controls">
+                            <div id="participant-name-entry">
+                                <label for="participant-name">Votre prénom ou pseudo (20 caractères maximum, visible publiquement)</label><br>
+                                <input id="participant-name" type="text" maxlength="20" autocomplete="nickname">
+                            </div>
+                            <button id="participant-name-display" class="participant-name-display" type="button" aria-haspopup="dialog" hidden></button>
+                            <p id="participation-message" class="participation-message" role="status"></p>
+                        </div>
+                    </div>
+                </section>
+                <dialog id="recurrence-dialog" class="recurrence-dialog" aria-labelledby="recurrence-title">
+                    <h3 id="recurrence-title">Participer à cet événement</h3>
+                    <p>Vous pourrez modifier votre réponse pour chaque événement.</p>
+                    <button id="recurrence-once" type="button">Cet événement uniquement</button>
+                    <button id="recurrence-all" type="button"></button>
+                    <button id="recurrence-cancel" type="button">Annuler</button>
+                </dialog>
+                <dialog id="nickname-dialog" class="nickname-dialog" aria-labelledby="nickname-title">
+                    <form id="nickname-form">
+                        <h3 id="nickname-title">Modifier votre prénom ou pseudo</h3>
+                        <label for="nickname-input">Visible publiquement (20 caractères maximum)</label>
+                        <input id="nickname-input" type="text" maxlength="20" autocomplete="nickname" required>
+                        <p id="nickname-status" class="nickname-status" role="status" aria-live="polite"></p>
+                        <div class="nickname-dialog-actions">
+                            <button class="action" id="nickname-cancel" type="button">Annuler</button>
+                            <button class="action" id="nickname-save" type="submit">Enregistrer</button>
+                        </div>
+                    </form>
+                </dialog>
             </div>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 Association Le 12ème Jeu - Ambarès-et-Lagrave</p>
+        <p>&copy; 2027 Association Le 12ème Jeu - Ambarès-et-Lagrave</p>
     </footer>
 
-    <script>
-        (function () {
-            const LIEU_DIMANCHE = "Salle du Hameau de Marsillon, En face de 38 Av. Georges Clemenceau, 33440 Ambarès-et-Lagrave, France";
-
-            function initAgenda() {
-                const calendarEl = document.getElementById("fullcalendar-agenda");
-                if (!calendarEl) return;
-
-                try {
-                    if (typeof FullCalendar === "undefined") {
-                        calendarEl.textContent = "Erreur : FullCalendar n'a pas pu être chargé.";
-                        return;
-                    }
-
-                    const icsUrlDirect = "https://calendar.google.com/calendar/ical/le12emejeu%40gmail.com/public/basic.ics";
-                    const icsUrlLocal = "./agenda.ics";
-                    const icsUrlProxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(icsUrlDirect);
-
-                    const modalBackdrop = document.getElementById("event-modal-backdrop");
-                    const modalHeader = document.getElementById("event-modal-header");
-                    const modalTitle = document.getElementById("event-modal-title");
-                    const modalDatetime = document.getElementById("event-modal-datetime");
-                    const modalLocation = document.getElementById("event-modal-location");
-                    const modalDesc = document.getElementById("event-modal-desc");
-                    const modalClose = document.getElementById("event-modal-close");
-
-                    function fermerModale() {
-                        if (modalBackdrop) modalBackdrop.classList.remove("open");
-                    }
-
-                    if (modalClose) modalClose.addEventListener("click", fermerModale);
-                    if (modalBackdrop) {
-                        modalBackdrop.addEventListener("click", function (e) {
-                            if (e.target === modalBackdrop) fermerModale();
-                        });
-                    }
-                    document.addEventListener("keydown", function (e) {
-                        if (e.key === "Escape") fermerModale();
-                    });
-
-                    function nettoyerHtmlDescription(htmlBrut) {
-                        if (!htmlBrut || !String(htmlBrut).trim()) {
-                            return "<em>Aucune description supplémentaire pour cet événement.</em>";
-                        }
-
-                        const parser = new DOMParser();
-                        const doc = parser.parseFromString(String(htmlBrut), "text/html");
-
-                        doc.querySelectorAll("script, style, iframe, object, embed, link, meta").forEach((el) => el.remove());
-
-                        doc.querySelectorAll("*").forEach((el) => {
-                            Array.from(el.attributes).forEach((attr) => {
-                                const nom = attr.name.toLowerCase();
-                                const val = attr.value.trim().toLowerCase();
-                                if (nom.startsWith("on") || (nom === "href" && val.startsWith("javascript:"))) {
-                                    el.removeAttribute(attr.name);
-                                }
-                            });
-                            if (el.tagName === "A" && el.hasAttribute("href")) {
-                                el.setAttribute("target", "_blank");
-                                el.setAttribute("rel", "noopener noreferrer");
-                            }
-                        });
-
-                        return doc.body.innerHTML.trim() || "<em>Aucune description supplémentaire pour cet événement.</em>";
-                    }
-
-                    function dateVersIsoLocal(dateObj) {
-                        const yyyy = String(dateObj.getFullYear()).padStart(4, "0");
-                        const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
-                        const dd = String(dateObj.getDate()).padStart(2, "0");
-                        return `${yyyy}-${mm}-${dd}`;
-                    }
-
-                    function estDimancheApresMidi(dateObj, summaryText) {
-                        if (dateObj && dateObj.getDay() === 0) return true;
-                        const s = (summaryText || "").toLowerCase();
-                        return s.includes("dimanche") || s.includes("après-midi") || s.includes("apres-midi") || s.includes("marsillon");
-                    }
-
-                    function estEvenementMisEnAvant(debut) {
-                        if (!debut) return false;
-                        return debut.getMonth() === 11 && debut.getDate() === 1 && debut.getHours() === 19;
-                    }
-
-                    function ouvrirModaleEvenement(event) {
-                        if (!modalBackdrop) return;
-                        const start = event.start;
-                        const isSunday = Boolean(event.extendedProps && event.extendedProps.isSunday);
-                        const isHighlight = estEvenementMisEnAvant(start);
-
-                        if (modalHeader) {
-                            modalHeader.classList.toggle("highlight", isHighlight);
-                            modalHeader.classList.toggle("sunday", !isHighlight && isSunday);
-                        }
-                        if (modalTitle) modalTitle.textContent = event.title || (isSunday ? "Dimanche jeu" : "Soirée jeux");
-
-                        if (start && modalDatetime) {
-                            const dateStr = start.toLocaleDateString("fr-FR", {
-                                weekday: "long",
-                                day: "numeric",
-                                month: "long",
-                                year: "numeric"
-                            });
-                            const dateCapitalized = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-
-                            if (event.allDay) {
-                                modalDatetime.innerHTML = `📅 <strong>Date :</strong> ${dateCapitalized} (Journée)`;
-                            } else if (isSunday) {
-                                modalDatetime.innerHTML = `📅 <strong>Date :</strong> ${dateCapitalized}<br>⏰ <strong>Horaire :</strong> 14h - 17h`;
-                            } else {
-                                modalDatetime.innerHTML = `📅 <strong>Date :</strong> ${dateCapitalized}<br>⏰ <strong>Horaire :</strong> Dès 19h00`;
-                            }
-                        }
-
-                        const lieu = isSunday
-                            ? LIEU_DIMANCHE
-                            : (event.extendedProps && event.extendedProps.location);
-
-                        if (modalLocation) {
-                            if (lieu) {
-                                modalLocation.style.display = "block";
-                                modalLocation.innerHTML = `📍 <strong>Lieu :</strong> ${lieu}`;
-                            } else {
-                                modalLocation.style.display = "none";
-                            }
-                        }
-
-                        const desc = event.extendedProps && event.extendedProps.description;
-                        if (modalDesc) modalDesc.innerHTML = nettoyerHtmlDescription(desc);
-
-                        modalBackdrop.classList.add("open");
-                    }
-
-                    function icalTimeVersChaineSelonType(icalTime, isAllDay, isSunday) {
-                        if (!icalTime) return null;
-                        const yyyy = String(icalTime.year).padStart(4, "0");
-                        const mm = String(icalTime.month).padStart(2, "0");
-                        const dd = String(icalTime.day).padStart(2, "0");
-                        if (isAllDay) {
-                            return `${yyyy}-${mm}-${dd}`;
-                        }
-                        return isSunday ? `${yyyy}-${mm}-${dd}T14:00:00` : `${yyyy}-${mm}-${dd}T19:00:00`;
-                    }
-
-                    function comparerJourIcalAvecDate(icalTime, jsDate) {
-                        const icalNum = icalTime.year * 10000 + icalTime.month * 100 + icalTime.day;
-                        const jsNum = jsDate.getFullYear() * 10000 + (jsDate.getMonth() + 1) * 100 + jsDate.getDate();
-                        return icalNum - jsNum;
-                    }
-
-                    calendarEl.textContent = "";
-
-                    const calendar = new FullCalendar.Calendar(calendarEl, {
-                        initialView: "dayGridMonth",
-                        locale: "fr",
-                        firstDay: 1,
-                        timeZone: "local",
-                        height: "auto",
-                        displayEventTime: true,
-                        displayEventEnd: false,
-                        eventDisplay: "block",
-                        headerToolbar: {
-                            left: "prev,next today",
-                            center: "title",
-                            right: "dayGridMonth,listMonth"
-                        },
-                        eventTimeFormat: {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                            meridiem: false
-                        },
-                        events: async function (fetchInfo, successCallback) {
-                            if (typeof ICAL === "undefined") {
-                                successCallback([]);
-                                return;
-                            }
-
-                            const sources = [icsUrlLocal, icsUrlProxy, icsUrlDirect];
-                            for (const src of sources) {
-                                try {
-                                    const res = await fetch(src, { cache: "no-store" });
-                                    if (!res.ok) continue;
-                                    const icsText = await res.text();
-                                    if (!icsText || !icsText.includes("BEGIN:VCALENDAR")) continue;
-
-                                    const jcalData = ICAL.parse(icsText);
-                                    const comp = new ICAL.Component(jcalData);
-                                    const vevents = comp.getAllSubcomponents("vevent") || [];
-                                    const parsedEvents = [];
-
-                                    vevents.forEach((vevent) => {
-                                        try {
-                                            const event = new ICAL.Event(vevent);
-                                            const summary = event.summary || "Soirée jeux";
-                                            const location = event.location || "";
-                                            const description = event.description || "";
-                                            const isAllDay = Boolean(event.startDate && event.startDate.isDate);
-                                            // Un même UID identifie une série et ses éventuelles exceptions.
-                                            const uid = event.uid || summary;
-
-                                            if (event.isRecurring()) {
-                                                const iter = event.iterator();
-                                                let next;
-                                                let guard = 0;
-                                                while ((next = iter.next()) && guard < 500) {
-                                                    guard++;
-                                                    if (comparerJourIcalAvecDate(next, fetchInfo.end) > 0) break;
-                                                    if (comparerJourIcalAvecDate(next, fetchInfo.start) >= 0) {
-                                                        const jsDate = new Date(next.year, next.month - 1, next.day);
-                                                        const isSunday = estDimancheApresMidi(jsDate, summary);
-                                                        parsedEvents.push({
-                                                            title: summary,
-                                                            start: icalTimeVersChaineSelonType(next, isAllDay, isSunday),
-                                                            allDay: isAllDay,
-                                                            classNames: isSunday ? ["fc-event-sunday"] : [],
-                                                            extendedProps: { location, description, isSunday, uid }
-                                                        });
-                                                    }
-                                                }
-                                            } else if (event.startDate) {
-                                                if (comparerJourIcalAvecDate(event.startDate, fetchInfo.end) <= 0) {
-                                                    const jsDate = new Date(event.startDate.year, event.startDate.month - 1, event.startDate.day);
-                                                    const isSunday = estDimancheApresMidi(jsDate, summary);
-                                                    parsedEvents.push({
-                                                        title: summary,
-                                                        start: icalTimeVersChaineSelonType(event.startDate, isAllDay, isSunday),
-                                                        allDay: isAllDay,
-                                                        classNames: isSunday ? ["fc-event-sunday"] : [],
-                                                        extendedProps: { location, description, isSunday, uid }
-                                                    });
-                                                }
-                                            }
-                                        } catch (evErr) {
-                                            // Ignore un événement mal formé
-                                        }
-                                    });
-
-                                    // Google Calendar peut exporter une exception (RECURRENCE-ID)
-                                    // en plus de la série. Si l'exception et l'occurrence générée
-                                    // tombent le même jour, ne conserver qu'un seul affichage.
-                                    // La première entrée du fichier ICS est conservée : cela permet
-                                    // de garder les éventuelles informations de l'exception.
-                                    const evenementsUniques = new Map();
-
-                                    parsedEvents.forEach((evt) => {
-                                        const jour = String(evt.start).slice(0, 10);
-                                        const uid = evt.extendedProps && evt.extendedProps.uid
-                                            ? evt.extendedProps.uid
-                                            : evt.title;
-                                        const cle = `${uid}|${jour}`;
-
-                                        if (!evenementsUniques.has(cle)) {
-                                            evenementsUniques.set(cle, evt);
-                                        }
-                                    });
-
-                                    successCallback(Array.from(evenementsUniques.values()));
-                                    return;
-                                } catch (err) {
-                                    // Essaie la source suivante
-                                }
-                            }
-
-                            successCallback([]);
-                        },
-                        eventClick: function (info) {
-                            info.jsEvent.preventDefault();
-                            ouvrirModaleEvenement(info.event);
-                        },
-                        eventDidMount: function (info) {
-                            if (info.event.allDay) {
-                                info.el.classList.add("fc-event-allday");
-                            }
-
-                            if (info.event.extendedProps && info.event.extendedProps.isSunday) {
-                                info.el.classList.add("fc-event-sunday");
-                            }
-
-                            if (info.event.start && estEvenementMisEnAvant(info.event.start)) {
-                                info.el.classList.add("fc-event-highlight");
-                                const isoDate = dateVersIsoLocal(info.event.start);
-                                const cell = calendarEl.querySelector(`.fc-daygrid-day[data-date="${isoDate}"]`);
-                                if (cell) {
-                                    cell.classList.add("fc-day-highlight");
-                                }
-                            }
-                        }
-                    });
-
-                    calendar.render();
-                } catch (err) {
-                    calendarEl.textContent = "Erreur d'affichage de l'agenda : " + (err && err.message ? err.message : err);
-                }
-            }
-
-            if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", initAgenda);
-            } else {
-                initAgenda();
-            }
-        })();
-    </script>
+    <script type="module" src="./agenda.js"></script>
 </body>
 </html>
