@@ -1,5 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+    FacebookAuthProvider, getAuth, GoogleAuthProvider, linkWithPopup, onIdTokenChanged, signInAnonymously,
+    signInWithCredential, signInWithPopup, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
     collection, deleteField, doc, getDocFromServer, getDocsFromServer, getFirestore, Timestamp, writeBatch
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -15,6 +18,7 @@ const app = initializeApp({
 });
 const db = getFirestore(app);
 const auth = getAuth(app);
+let pendingProviderSwitch = null;
 
 export async function currentIdentity() {
     await auth.authStateReady();
@@ -23,6 +27,44 @@ export async function currentIdentity() {
 
 export async function identity() {
     return await currentIdentity() || (await signInAnonymously(auth)).user;
+}
+
+export function observeIdentity(callback) {
+    return onIdTokenChanged(auth, callback);
+}
+
+export async function connectProvider(user, providerName) {
+    const Provider = { google: GoogleAuthProvider, facebook: FacebookAuthProvider }[providerName];
+    if (!Provider) throw new Error("Fournisseur de connexion inconnu.");
+    pendingProviderSwitch = null;
+    try {
+        return (user?.isAnonymous
+            ? await linkWithPopup(user, new Provider())
+            : await signInWithPopup(auth, new Provider())).user;
+    } catch (error) {
+        if (error.code === "auth/credential-already-in-use") {
+            pendingProviderSwitch = { Provider, credential: Provider.credentialFromError(error) };
+            return null;
+        }
+        throw error;
+    }
+}
+
+export async function useExistingProviderAccount() {
+    if (!pendingProviderSwitch) throw new Error("La connexion a expiré. Réessayez.");
+    const { Provider, credential } = pendingProviderSwitch;
+    pendingProviderSwitch = null;
+    return (credential
+        ? await signInWithCredential(auth, credential)
+        : await signInWithPopup(auth, new Provider())).user;
+}
+
+export function cancelProviderSwitch() {
+    pendingProviderSwitch = null;
+}
+
+export async function disconnect() {
+    await signOut(auth);
 }
 
 function profileRef(uid) {
