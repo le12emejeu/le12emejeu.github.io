@@ -1,36 +1,41 @@
 import {
     activeSubscription, attendanceForEvent, attendanceGroups, formatEventTitle, formatOccurrence, formatPlanningOccurrence, isUpcoming,
     occurrencesBetween, parisDate, parseCalendar, responseForEvent, upcomingOccurrences
-} from "./agenda-core.mjs";
+} from "./agenda-core.mjs?v=20261226-1";
+import { facebookCredential, suggestedProfileName } from "./social-login.mjs?v=20261226-3";
 
 const elements = Object.fromEntries([
     "agenda-status", "upcoming-event", "event-count", "event-title", "event-datetime", "event-participants",
-    "participant-name", "participant-name-entry", "participant-name-display", "participation-actions",
+    "participant-name", "participant-name-display", "participation-actions",
     "participation-message", "fullcalendar-agenda", "nickname-dialog", "nickname-form", "nickname-input",
-    "nickname-status", "nickname-cancel", "nickname-save", "recurrence-dialog", "recurrence-once",
-    "recurrence-all", "recurrence-cancel", "upcoming-events", "participant-controls",
-    "planning-view", "planning-profile", "planning-list"
+    "nickname-status", "nickname-cancel", "nickname-save", "upcoming-events", "participant-controls",
+    "planning-view", "planning-profile", "planning-list", "open-planning", "auth-status", "auth-dialog", "auth-dialog-title",
+    "auth-dialog-message", "auth-providers", "auth-name-form", "auth-submit", "auth-cancel", "auth-google", "auth-facebook",
+    "auth-message", "auth-conflict-dialog", "auth-conflict-title", "auth-conflict-switch", "auth-conflict-cancel"
 ].map((id) => [id, document.getElementById(id)]));
 
 const CACHE_TIME = 2 * 60 * 60 * 1000;
 const PLANNING_LIMIT = 16;
-const days = { 0: "dimanche", 2: "mardi", 5: "vendredi" };
 const emptyProfile = () => ({ name: "", responses: {}, subscriptions: {} });
 const state = {
     parsed: null, selected: null, firebase: null, firebaseError: "", user: null, profile: emptyProfile(),
     profileReady: false, profileError: "", profileTimestamp: 0, profilePending: null, profileRevision: 0,
-    cache: new Map(), busy: false, message: "", savedName: "", nicknameMessage: "",
-    planning: false, planningEvents: [], planningSelectionChanged: false, recurrenceEvent: null
+    cache: new Map(), busy: false, message: "", nicknameMessage: "",
+    planning: false, planningEvents: [], planningSelectionChanged: false,
+    authReady: false, authMessage: ""
 };
 const planningCards = new Map();
 let calendar = null;
+let pendingProviderName = "";
+let pendingResponse = null;
+let socialAttempt = 0;
+let socialAutoDisabled = false;
+let messageTimer = null;
 
 try {
-    state.savedName = localStorage.getItem("le12jeu-pseudo") || "";
-    elements["participant-name"].value = state.savedName;
+    socialAutoDisabled = localStorage.getItem("le12jeu-social-auto-disabled") === "1";
 } catch (error) {
-    console.warn("Le pseudo ne pourra pas être mémorisé sur cet appareil.", error);
-    state.message = "Le pseudo ne pourra pas être mémorisé sur cet appareil.";
+    console.warn("Impossible de lire le choix de connexion.", error);
 }
 
 function cacheKey(kind, key) {
@@ -123,8 +128,8 @@ function button(label, disabled, action, pressed) {
     return item;
 }
 
-function getName() {
-    const name = (state.savedName || state.profile.name || elements["participant-name"].value).trim();
+function getName(value) {
+    const name = value.trim();
     if (!name || name.length > 20 || /[\r\n]/.test(name)) {
         elements["participant-name"].focus();
         throw new Error("Indiquez un prénom ou pseudo de 1 à 20 caractères.");
@@ -132,28 +137,46 @@ function getName() {
     return name;
 }
 
-function saveLocalName(name) {
-    state.savedName = name;
-    try {
-        localStorage.setItem("le12jeu-pseudo", name);
-        return true;
-    } catch (error) {
-        console.warn("Impossible de mémoriser le pseudo.", error);
-        return false;
-    }
+function profileName() {
+    return state.profile.name;
+}
+
+function isSocialUser(user) {
+    return Boolean(user && !user.isAnonymous
+        && user.providerData.some(({ providerId }) => providerId === "google.com" || providerId === "facebook.com"));
 }
 
 async function ensureUser() {
-    if (state.user) return state.user;
-    const user = await state.firebase.identity();
-    const profile = await state.firebase.readProfile(user);
-    state.user = user;
-    state.profile = profile;
+    const user = await state.firebase.currentIdentity();
+    if (!isSocialUser(user) || user.uid !== state.user?.uid) {
+        throw new Error("Connectez-vous avec Google ou Facebook pour répondre.");
+    }
     return user;
 }
 
+function assertCurrentUser(user) {
+    if (state.user?.uid !== user.uid) throw new Error("Le compte a changé pendant l'opération. Actualisez le site.");
+}
+
+function identityChanged(user) {
+    const changed = !state.authReady || state.user?.uid !== user?.uid;
+    if (changed) {
+        state.profileRevision++;
+        state.profile = emptyProfile();
+        state.profileReady = false;
+        state.profileError = "";
+        state.profileTimestamp = 0;
+        elements["participant-name"].value = "";
+    }
+    state.user = user;
+    state.authReady = true;
+    elements["auth-status"].dataset.state = "ready";
+    render();
+    if (changed) refreshProfile();
+}
+
 async function refreshProfile() {
-    if (!state.firebase || state.busy || !navigator.onLine || document.hidden || state.profilePending
+    if (!state.firebase || !state.authReady || state.busy || !navigator.onLine || document.hidden || state.profilePending
         || (state.profileTimestamp && Date.now() - state.profileTimestamp < CACHE_TIME)) return;
     const previousTimestamp = state.profileTimestamp;
     state.profileTimestamp = Date.now();
@@ -171,17 +194,21 @@ async function refreshProfile() {
         state.profileReady = true;
         state.profileError = "";
     })().catch((error) => {
-        console.error("Erreur de lecture du profil :", error);
-        state.profileError = "Impossible de synchroniser vos réponses. Rechargez la page pour réessayer.";
+        if (revision === state.profileRevision) {
+            console.error("Erreur de lecture du profil :", error);
+            state.profileError = "Impossible de synchroniser vos réponses. Rechargez la page pour réessayer.";
+        }
     }).finally(() => {
         state.profilePending = null;
         render();
+        if (revision !== state.profileRevision) refreshProfile();
     });
     await state.profilePending;
 }
 
-async function perform(action, needsName = false) {
+async function perform(action, name) {
     if (state.busy) return;
+    clearTimeout(messageTimer);
     state.busy = true;
     state.profileRevision++;
     state.message = "Enregistrement en cours…";
@@ -191,12 +218,15 @@ async function perform(action, needsName = false) {
         render();
     }, 15000);
     try {
-        const name = needsName ? getName() : null;
         const user = await ensureUser();
         await action(user, name);
-        state.message = name && !saveLocalName(name)
-            ? "Modification enregistrée, mais le pseudo ne peut pas être mémorisé sur cet appareil."
-            : "Modification enregistrée.";
+        state.message = "Modification enregistrée.";
+        messageTimer = setTimeout(() => {
+            if (state.message === "Modification enregistrée.") {
+                state.message = "";
+                render();
+            }
+        }, 4000);
     } catch (error) {
         console.error("Erreur d'inscription :", error);
         state.message = `Modification non confirmée : ${error.message || "vérifiez votre connexion et réessayez."}`;
@@ -204,48 +234,33 @@ async function perform(action, needsName = false) {
         clearTimeout(timer);
         state.busy = false;
         render();
+        refreshProfile();
     }
 }
 
-function setResponse(event, status) {
+function setResponse(event, status, name) {
     perform(async (user, name) => {
         const responses = state.profile.responses;
         const expiredIds = Object.keys(responses).length >= 450
             ? Object.entries(responses).filter(([, value]) => value.date < parisDate(new Date())).map(([id]) => id)
             : [];
         const response = await state.firebase.saveResponse(user, event, name, status, expiredIds);
+        assertCurrentUser(user);
         state.profile.name = name;
         for (const id of expiredIds) delete responses[id];
         state.profile.responses[event.id] = response;
         updateCache("event", event.id, user.uid, { name, status, subscriptionVersion: "" });
-    }, true);
+    }, name);
 }
 
-function clearResponse(event) {
+function clearResponse(event, name) {
     perform(async (user) => {
-        await state.firebase.clearResponse(user, event);
-        delete state.profile.responses[event.id];
-        updateCache("event", event.id, user.uid, null);
-    });
-}
-
-function subscribe(event) {
-    perform(async (user, name) => {
-        const subscription = await state.firebase.saveSubscription(user, event, name, parisDate(new Date()));
+        await state.firebase.clearResponse(user, event, name);
+        assertCurrentUser(user);
         state.profile.name = name;
-        state.profile.subscriptions[event.recurringKey] = subscription;
-        updateCache("activity", event.recurringKey, user.uid, subscription);
         delete state.profile.responses[event.id];
         updateCache("event", event.id, user.uid, null);
-    }, true);
-}
-
-function stopSubscription(event) {
-    perform(async (user) => {
-        const subscription = await state.firebase.stopSubscription(user, event, state.profile.subscriptions[event.recurringKey]);
-        state.profile.subscriptions[event.recurringKey] = subscription;
-        updateCache("activity", event.recurringKey, user.uid, subscription);
-    });
+    }, name);
 }
 
 function renderAttendance(event) {
@@ -270,6 +285,7 @@ function renderActions(actions, event, disabled) {
     const signature = JSON.stringify([event.id, response, recurring, disabled]);
     if (actions.dataset.signature === signature) return;
     actions.dataset.signature = signature;
+    actions.classList.toggle("has-response", ["going", "maybe", "absent"].includes(response));
     actions.replaceChildren();
     const selectActionEvent = () => {
         state.selected = event;
@@ -278,29 +294,38 @@ function renderActions(actions, event, disabled) {
     for (const [status, label] of [["going", "✓ Je viens"], ["maybe", "? Peut-être"], ["absent", "❌ Absent"]]) {
         actions.append(button(label, disabled, () => {
             selectActionEvent();
-            if (status === response) {
-                if (recurring) setResponse(event, "unanswered");
-                else clearResponse(event);
-            } else if (status === "going" && event.recurringKey && !recurring) {
-                try {
-                    getName();
-                    state.recurrenceEvent = event;
-                    elements["recurrence-all"].textContent = `Toutes les éditions du ${days[event.weekday]}`;
-                    elements["recurrence-dialog"].showModal();
-                } catch (error) {
-                    state.message = error.message;
-                    render();
-                }
+            const uid = state.user?.uid || null;
+            pendingResponse = { event, status, uid, expectedUid: uid, previousResponse: response, recurring };
+            if (isSocialUser(state.user) && state.profile.name) {
+                applyPendingResponse(state.profile.name);
             } else {
-                setResponse(event, status);
+                showAuthDialog();
             }
         }, response === status));
     }
-    if (recurring) {
-        actions.append(button("Arrêter ma participation récurrente à partir de cette date", disabled, () => {
-            selectActionEvent();
-            stopSubscription(event);
-        }));
+}
+
+function showAuthDialog() {
+    const connected = isSocialUser(state.user);
+    elements["participant-name"].value = state.profile.name || (connected ? suggestedProfileName(state.user) : "");
+    state.authMessage = "";
+    render();
+    elements["auth-dialog"].showModal();
+    elements[connected ? "participant-name" : "auth-google"].focus();
+    if (!connected && !state.user?.isAnonymous && !socialAutoDisabled) trySocialLogin();
+}
+
+function applyPendingResponse(name) {
+    if (!pendingResponse) return;
+    cancelSocialLogin();
+    const { event, status, uid, previousResponse, recurring } = pendingResponse;
+    pendingResponse = null;
+    if (elements["auth-dialog"].open) elements["auth-dialog"].close();
+    if (uid === (state.user?.uid || null) && previousResponse === status) {
+        if (recurring) setResponse(event, "unanswered", name);
+        else clearResponse(event, name);
+    } else {
+        setResponse(event, status, name);
     }
 }
 
@@ -365,7 +390,7 @@ function render() {
     const event = state.selected;
     elements["upcoming-event"].hidden = !event;
     updateCalendar();
-    const disabled = state.busy || !state.profileReady || !state.firebase
+    const disabled = state.busy || !state.authReady || !state.profileReady || !state.firebase
         || Boolean(state.firebaseError || state.profileError) || !navigator.onLine;
     if (!event) {
         if (state.planning) renderPlanning(disabled);
@@ -375,10 +400,27 @@ function render() {
     elements["event-datetime"].textContent = formatOccurrence(event);
     renderAttendance(event);
 
-    const displayName = state.savedName || state.profile.name;
-    elements["participant-name-entry"].hidden = Boolean(displayName);
-    elements["participant-name-display"].hidden = !displayName;
+    const displayName = profileName();
+    const connected = isSocialUser(state.user);
+    elements["participant-name-display"].hidden = !displayName || !connected;
     elements["participant-name-display"].textContent = `Mon prénom ou pseudo : ${displayName} · modifier`;
+    elements["auth-status"].textContent = state.firebaseError || (!state.authReady
+        ? (elements["auth-status"].dataset.state === "timeout"
+            ? "Connexion indisponible ou trop lente. Rechargez la page et vérifiez votre connexion."
+            : "Chargement de la connexion…")
+        : "");
+    elements["auth-status"].hidden = Boolean(state.authReady && !state.firebaseError);
+    elements["auth-providers"].hidden = connected;
+    elements["auth-name-form"].hidden = !connected;
+    elements["auth-dialog-title"].textContent = connected ? "Indiquez votre prénom ou pseudo" : "Choisissez comment répondre";
+    elements["auth-submit"].disabled = state.busy || !connected || !state.authReady || !state.profileReady || !navigator.onLine;
+    elements["auth-cancel"].disabled = state.busy;
+    elements["participant-name"].disabled = state.busy;
+    for (const id of ["auth-google", "auth-facebook"]) {
+        elements[id].disabled = state.busy || !state.authReady || !state.firebase || !navigator.onLine;
+    }
+    elements["auth-dialog-message"].textContent = state.authMessage;
+    elements["auth-message"].textContent = elements["auth-dialog"].open ? "" : state.authMessage;
     elements["nickname-save"].disabled = disabled;
     elements["nickname-status"].textContent = state.nicknameMessage || (disabled ? "Modification indisponible : vérifiez la connexion." : "");
 
@@ -390,21 +432,170 @@ function render() {
                 : state.message);
 }
 
-elements["recurrence-once"].addEventListener("click", () => {
-    elements["recurrence-dialog"].close();
-    setResponse(state.recurrenceEvent, "going");
+function cancelPendingResponse() {
+    if (state.busy) return;
+    cancelSocialLogin();
+    pendingResponse = null;
+    state.authMessage = "";
+    elements["auth-dialog"].close();
+    render();
+}
+
+elements["auth-cancel"].addEventListener("click", cancelPendingResponse);
+elements["auth-dialog"].addEventListener("cancel", (event) => {
+    event.preventDefault();
+    cancelPendingResponse();
 });
-elements["recurrence-all"].addEventListener("click", () => {
-    elements["recurrence-dialog"].close();
-    subscribe(state.recurrenceEvent);
+elements["auth-name-form"].addEventListener("submit", (event) => {
+    event.preventDefault();
+    try {
+        if (!isSocialUser(state.user)) {
+            throw new Error("Connectez-vous avec Google ou Facebook pour répondre.");
+        }
+        if (pendingResponse && pendingResponse.expectedUid !== (state.user?.uid || null)) {
+            throw new Error("Le compte a changé. Annulez puis choisissez à nouveau votre réponse.");
+        }
+        applyPendingResponse(getName(elements["participant-name"].value));
+    } catch (error) {
+        state.authMessage = error.message;
+        render();
+    }
 });
-elements["recurrence-cancel"].addEventListener("click", () => elements["recurrence-dialog"].close());
 
 elements["participant-name-display"].addEventListener("click", () => {
-    elements["nickname-input"].value = state.savedName || state.profile.name;
+    elements["nickname-input"].value = profileName();
     state.nicknameMessage = "";
     elements["nickname-dialog"].showModal();
     elements["nickname-input"].focus();
+});
+
+function authFailure(error) {
+    console.error("Erreur d'authentification :", error.code || "erreur inconnue");
+    if (error.code === "auth/popup-closed-by-user") return "Connexion annulée.";
+    if (error.code === "auth/popup-blocked") return "La fenêtre de connexion a été bloquée par le navigateur.";
+    if (error.code === "auth/account-exists-with-different-credential" || error.code === "auth/email-already-in-use") {
+        return "Cette adresse est déjà utilisée avec un autre mode de connexion. Utilisez votre connexion habituelle ; les comptes ne sont pas fusionnés.";
+    }
+    if (error.code === "auth/operation-not-allowed") return "Ce mode de connexion n'est pas activé dans Firebase.";
+    return "Connexion impossible. Vérifiez votre connexion et réessayez.";
+}
+
+function cancelSocialLogin() {
+    socialAttempt++;
+}
+
+async function trySocialLogin() {
+    const attempt = ++socialAttempt;
+    const response = pendingResponse;
+    const uid = state.user?.uid || null;
+    const isCurrent = () => attempt === socialAttempt && pendingResponse === response
+        && elements["auth-dialog"].open && !state.busy
+        && (state.user?.uid || null) === uid && state.user?.isAnonymous !== false && !state.profile.name;
+    state.authMessage = "Vérification de la connexion Facebook… Vous pouvez aussi choisir un mode de connexion.";
+    render();
+    let token = null;
+    try {
+        token = await facebookCredential();
+    } catch (error) {
+        console.warn("Vérification Facebook indisponible :", error.message);
+    }
+    if (!isCurrent()) return;
+    state.authMessage = "";
+    render();
+    if (token) {
+        cancelSocialLogin();
+        await runAuthAction(() => state.firebase.connectProviderCredential(state.user, "facebook", token),
+            "", "Facebook");
+    }
+}
+
+function setSocialAutoDisabled(disabled) {
+    socialAutoDisabled = disabled;
+    try {
+        if (disabled) localStorage.setItem("le12jeu-social-auto-disabled", "1");
+        else localStorage.removeItem("le12jeu-social-auto-disabled");
+    } catch (error) {
+        console.warn("Impossible de mémoriser le choix de connexion.", error);
+    }
+}
+
+async function runAuthAction(action, successMessage, providerName = "") {
+    if (state.busy) return;
+    const pendingAtStart = pendingResponse;
+    state.busy = true;
+    state.authMessage = "";
+    render();
+    let connectedUser = null;
+    try {
+        const user = await action();
+        if (user === null) {
+            pendingProviderName = providerName;
+            elements["auth-conflict-title"].textContent = `Compte ${providerName} déjà utilisé`;
+            elements["auth-conflict-switch"].textContent = `Continuer avec ce compte ${providerName}`;
+            elements["auth-conflict-dialog"].showModal();
+        } else {
+            if ((await state.firebase.currentIdentity())?.uid !== user.uid) {
+                throw new Error("Le compte a changé pendant la connexion.");
+            }
+            identityChanged(user);
+            if (providerName) setSocialAutoDisabled(false);
+            state.authMessage = successMessage;
+            connectedUser = user;
+        }
+    } catch (error) {
+        state.authMessage = authFailure(error);
+    } finally {
+        state.busy = false;
+        render();
+    }
+    if (connectedUser && providerName && pendingAtStart) {
+        while (state.profilePending) await state.profilePending;
+        await refreshProfile();
+        while (state.profilePending) await state.profilePending;
+        if (pendingResponse !== pendingAtStart || !elements["auth-dialog"].open) return;
+        if (state.user?.uid !== connectedUser.uid || !state.profileReady) {
+            state.authMessage = "Impossible de charger votre profil. Annulez puis réessayez.";
+            render();
+            return;
+        }
+        pendingResponse.expectedUid = connectedUser.uid;
+        if (state.profile.name) {
+            applyPendingResponse(state.profile.name);
+        } else {
+            elements["participant-name"].value = suggestedProfileName(connectedUser);
+            render();
+            elements["participant-name"].focus();
+        }
+    } else {
+        if (connectedUser && !pendingAtStart && elements["auth-dialog"].open) {
+            elements["auth-dialog"].close();
+        }
+        refreshProfile();
+    }
+}
+
+elements["auth-google"].addEventListener("click", () => {
+    cancelSocialLogin();
+    runAuthAction(() => state.firebase.connectProvider(state.user, "google"), "", "Google");
+});
+elements["auth-facebook"].addEventListener("click", () => {
+    cancelSocialLogin();
+    runAuthAction(() => state.firebase.connectProvider(state.user, "facebook"), "", "Facebook");
+});
+elements["auth-conflict-switch"].addEventListener("click", () => {
+    elements["auth-conflict-dialog"].close();
+    runAuthAction(() => state.firebase.useExistingProviderAccount(), `Connexion ${pendingProviderName} réussie. Les réponses anonymes n'ont pas été transférées.`, pendingProviderName);
+});
+function cancelProviderSwitch() {
+    state.firebase.cancelProviderSwitch();
+    elements["auth-conflict-dialog"].close();
+    state.authMessage = `Connexion ${pendingProviderName} annulée. Connectez-vous pour répondre.`;
+    render();
+}
+elements["auth-conflict-cancel"].addEventListener("click", cancelProviderSwitch);
+elements["auth-conflict-dialog"].addEventListener("cancel", (event) => {
+    event.preventDefault();
+    cancelProviderSwitch();
 });
 elements["nickname-cancel"].addEventListener("click", () => elements["nickname-dialog"].close());
 elements["nickname-dialog"].addEventListener("keydown", (event) => {
@@ -428,20 +619,19 @@ elements["nickname-form"].addEventListener("submit", async (event) => {
     try {
         const selected = state.selected;
         const subscription = state.profile.subscriptions[selected.recurringKey];
-        if (state.user) {
-            await state.firebase.renameParticipation(state.user, selected, name, Boolean(state.profile.responses[selected.id]), subscription);
-            state.profile.name = name;
-            if (state.profile.responses[selected.id]) {
-                const current = cacheEntry("event", selected.id).entries?.find((entry) => entry.id === state.user.uid);
-                if (current) updateCache("event", selected.id, state.user.uid, { ...current, name });
-            }
-            if (subscription) {
-                state.profile.subscriptions[selected.recurringKey] = { ...subscription, name };
-                updateCache("activity", selected.recurringKey, state.user.uid, { ...subscription, name });
-            }
+        const user = await ensureUser();
+        await state.firebase.renameParticipation(user, selected, name, Boolean(state.profile.responses[selected.id]), subscription);
+        assertCurrentUser(user);
+        state.profile.name = name;
+        if (state.profile.responses[selected.id]) {
+            const current = cacheEntry("event", selected.id).entries?.find((entry) => entry.id === user.uid);
+            if (current) updateCache("event", selected.id, user.uid, { ...current, name });
         }
-        state.message = saveLocalName(name) ? "Prénom ou pseudo modifié."
-            : "Pseudo modifié, mais il ne peut pas être mémorisé sur cet appareil.";
+        if (subscription) {
+            state.profile.subscriptions[selected.recurringKey] = { ...subscription, name };
+            updateCache("activity", selected.recurringKey, user.uid, { ...subscription, name });
+        }
+        state.message = "Prénom ou pseudo modifié.";
         elements["nickname-dialog"].close();
     } catch (error) {
         console.error("Erreur de modification du pseudo :", error);
@@ -449,6 +639,7 @@ elements["nickname-form"].addEventListener("submit", async (event) => {
     } finally {
         state.busy = false;
         render();
+        refreshProfile();
     }
 });
 
@@ -493,14 +684,10 @@ function setPlanning(planning) {
     render();
 }
 
+elements["open-planning"].addEventListener("click", () => setPlanning(true));
+
 window.addEventListener("online", () => { loadVisible(); refreshProfile(); render(); });
 window.addEventListener("offline", render);
-window.addEventListener("storage", (event) => {
-    if (event.key === "le12jeu-pseudo") {
-        state.savedName = event.newValue || "";
-        render();
-    }
-});
 document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
         if (updateUpcoming()) render();
@@ -563,6 +750,7 @@ async function start() {
     });
     calendar.render();
     setPlanning(false);
+    elements["open-planning"].disabled = false;
     render();
     setInterval(() => {
         if (updateUpcoming()) render();
@@ -572,19 +760,22 @@ async function start() {
         }
     }, 60000);
     try {
-        state.firebase = await import("./participations.mjs");
-        await refreshProfile();
+        state.firebase = await import("./participations.mjs?v=20261226-4");
+        state.firebase.observeIdentity(identityChanged);
         loadVisible();
         render();
     } catch (error) {
         console.error("Firebase est indisponible :", error);
         state.firebaseError = "Le service de participation est indisponible. Rechargez la page.";
+        elements["auth-status"].dataset.state = "error";
         render();
     }
 }
 
 start().catch((error) => {
     console.error("Erreur de chargement de l'agenda :", error);
+    elements["auth-status"].dataset.state = "error";
+    elements["auth-status"].textContent = "Connexion indisponible : l'agenda n'a pas pu être chargé.";
     elements["agenda-status"].textContent = `Erreur de chargement de l'agenda : ${error.message}`;
     elements["fullcalendar-agenda"].textContent = "Impossible d'afficher l'agenda.";
 });
