@@ -85,14 +85,24 @@ Il suffit de choisir une des deux méthodes pour publier les règles.
 3. Dans les paramètres Facebook Login de Meta, autoriser l'URI de redirection
    OAuth affichée par Firebase :
    `https://le12emejeu-calendrier.firebaseapp.com/__/auth/handler`.
-   Configurer l'URL du site `https://le12emejeu.github.io/` et les informations
-   demandées par Meta, notamment la politique de confidentialité et la
-   suppression des données.
+   Activer **Login with JavaScript SDK** et ajouter `le12emejeu.github.io`
+   aux domaines autorisés pour ce SDK. Configurer l'URL du site
+   `https://le12emejeu.github.io/` et les informations demandées par Meta,
+   notamment la politique de confidentialité et la suppression des données.
 4. Tester avec un compte autorisé en mode développement, puis passer
    l'application Meta en mode public après avoir rempli ses exigences
    éventuelles de vérification ou de révision. Sans cette étape, la connexion
    peut rester limitée aux comptes de test et aux rôles de l'application.
    Vérifier ensuite la connexion sur le site HTTPS publié.
+
+Le bouton Facebook utilise le SDK JavaScript Meta et demande uniquement la
+permission `public_profile`, sans demander `email`. Le jeton Facebook est
+transmis à Firebase Authentication pour identifier l'utilisateur. Vérifier
+dans les autorisations du cas d'utilisation que `public_profile` est disponible
+pour les utilisateurs concernés, puis tester le parcours réel. Voir la
+[documentation Meta](https://developers.facebook.com/documentation/facebook-login/web/).
+Une autorisation `email` précédemment accordée ou une adresse déjà enregistrée
+dans Firebase n'est pas supprimée par cette modification.
 
 La configuration Web Firebase est publique : elle identifie le projet, mais
 ne protège pas la base. Ne jamais placer de clé privée de compte de service dans
