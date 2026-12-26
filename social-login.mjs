@@ -12,16 +12,19 @@ export function suggestedProfileName(user) {
 
 function loadScript(url) {
     if (!scripts.has(url)) {
-        const loading = new Promise((resolve, reject) => {
-            const script = document.createElement("script");
+        const script = document.createElement("script");
+        const loading = withTimeout(new Promise((resolve, reject) => {
             script.src = url;
             script.async = true;
-            script.onload = resolve;
+            script.onload = () => resolve(script);
             script.onerror = () => reject(new Error(`Impossible de charger ${new URL(url).hostname}.`));
             document.head.append(script);
-        });
+        }), "Facebook ne répond pas.");
         scripts.set(url, loading);
-        loading.catch(() => scripts.delete(url));
+        loading.catch(() => {
+            script.remove();
+            scripts.delete(url);
+        });
     }
     return scripts.get(url);
 }
@@ -34,14 +37,41 @@ function withTimeout(promise, message) {
     ]).finally(() => clearTimeout(timer));
 }
 
-export async function facebookCredential() {
-    await withTimeout(loadScript("https://connect.facebook.net/fr_FR/sdk.js"), "Facebook ne répond pas.");
-    if (!window.FB) throw new Error("Le SDK Facebook est indisponible.");
+export async function initializeFacebook() {
+    const url = "https://connect.facebook.net/fr_FR/sdk.js";
+    const script = await loadScript(url);
+    if (!window.FB) {
+        script.remove();
+        scripts.delete(url);
+        throw new Error("Le SDK Facebook est indisponible.");
+    }
     if (!facebookInitialized) {
         window.FB.init({ appId: facebookAppId, cookie: true, xfbml: false, version: "v24.0" });
         facebookInitialized = true;
     }
+}
+
+export async function facebookCredential() {
+    await initializeFacebook();
     const response = await withTimeout(new Promise((resolve) => window.FB.getLoginStatus(resolve)),
         "La vérification Facebook a expiré.");
     return response.status === "connected" ? response.authResponse?.accessToken || null : null;
+}
+
+export function facebookLogin() {
+    return new Promise((resolve, reject) => {
+        if (!facebookInitialized || !window.FB) {
+            reject(new Error("Le SDK Facebook est indisponible."));
+            return;
+        }
+        window.FB.login((response) => {
+            if (response?.status === "connected" && response.authResponse?.accessToken) {
+                resolve(response.authResponse.accessToken);
+            } else {
+                const error = new Error("Connexion Facebook annulée ou bloquée.");
+                error.code = "facebook/login-not-completed";
+                reject(error);
+            }
+        }, { scope: "public_profile" });
+    });
 }

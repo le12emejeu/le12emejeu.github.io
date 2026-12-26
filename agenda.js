@@ -2,7 +2,7 @@ import {
     activeSubscription, attendanceForEvent, attendanceGroups, formatEventTitle, formatOccurrence, formatPlanningOccurrence, isUpcoming,
     occurrencesBetween, parisDate, parseCalendar, responseForEvent, upcomingOccurrences
 } from "./agenda-core.mjs?v=20261226-1";
-import { facebookCredential, suggestedProfileName } from "./social-login.mjs?v=20261226-3";
+import { facebookCredential, facebookLogin, initializeFacebook, suggestedProfileName } from "./social-login.mjs?v=20261226-4";
 
 const elements = Object.fromEntries([
     "agenda-status", "upcoming-event", "event-count", "event-title", "event-datetime", "event-participants",
@@ -22,7 +22,7 @@ const state = {
     profileReady: false, profileError: "", profileTimestamp: 0, profilePending: null, profileRevision: 0,
     cache: new Map(), busy: false, message: "", nicknameMessage: "",
     planning: false, planningEvents: [], planningSelectionChanged: false,
-    authReady: false, authMessage: ""
+    authReady: false, authMessage: "", facebookStatus: "idle"
 };
 const planningCards = new Map();
 let calendar = null;
@@ -30,6 +30,7 @@ let pendingProviderName = "";
 let pendingResponse = null;
 let socialAttempt = 0;
 let socialAutoDisabled = false;
+let facebookPreparation = null;
 let messageTimer = null;
 
 try {
@@ -312,6 +313,7 @@ function showAuthDialog() {
     render();
     elements["auth-dialog"].showModal();
     elements[connected ? "participant-name" : "auth-google"].focus();
+    if (!connected) prepareFacebookLogin();
     if (!connected && !state.user?.isAnonymous && !socialAutoDisabled) trySocialLogin();
 }
 
@@ -419,6 +421,9 @@ function render() {
     for (const id of ["auth-google", "auth-facebook"]) {
         elements[id].disabled = state.busy || !state.authReady || !state.firebase || !navigator.onLine;
     }
+    elements["auth-facebook"].disabled ||= state.facebookStatus === "loading";
+    elements["auth-facebook"].textContent = state.facebookStatus === "loading"
+        ? "Chargement de Facebook…" : "Se connecter avec Facebook";
     elements["auth-dialog-message"].textContent = state.authMessage;
     elements["auth-message"].textContent = elements["auth-dialog"].open ? "" : state.authMessage;
     elements["nickname-save"].disabled = disabled;
@@ -473,6 +478,7 @@ function authFailure(error) {
     console.error("Erreur d'authentification :", error.code || "erreur inconnue");
     if (error.code === "auth/popup-closed-by-user") return "Connexion annulée.";
     if (error.code === "auth/popup-blocked") return "La fenêtre de connexion a été bloquée par le navigateur.";
+    if (error.code === "facebook/login-not-completed") return "Connexion Facebook annulée ou bloquée. Vérifiez les fenêtres contextuelles et réessayez.";
     if (error.code === "auth/account-exists-with-different-credential" || error.code === "auth/email-already-in-use") {
         return "Cette adresse est déjà utilisée avec un autre mode de connexion. Utilisez votre connexion habituelle ; les comptes ne sont pas fusionnés.";
     }
@@ -482,6 +488,28 @@ function authFailure(error) {
 
 function cancelSocialLogin() {
     socialAttempt++;
+}
+
+function prepareFacebookLogin() {
+    if (state.facebookStatus === "ready") return Promise.resolve(true);
+    if (facebookPreparation) return facebookPreparation;
+    state.facebookStatus = "loading";
+    render();
+    facebookPreparation = initializeFacebook().then(() => {
+        state.facebookStatus = "ready";
+        return true;
+    }).catch((error) => {
+        console.warn("Chargement de Facebook impossible :", error);
+        state.facebookStatus = "error";
+        if (elements["auth-dialog"].open && !state.busy && !isSocialUser(state.user)) {
+            state.authMessage = "Facebook est indisponible. Cliquez sur le bouton Facebook pour réessayer.";
+        }
+        return false;
+    }).finally(() => {
+        facebookPreparation = null;
+        render();
+    });
+    return facebookPreparation;
 }
 
 async function trySocialLogin() {
@@ -495,6 +523,7 @@ async function trySocialLogin() {
     render();
     let token = null;
     try {
+        if (!await prepareFacebookLogin() || !isCurrent()) return;
         token = await facebookCredential();
     } catch (error) {
         console.warn("Vérification Facebook indisponible :", error.message);
@@ -580,7 +609,20 @@ elements["auth-google"].addEventListener("click", () => {
 });
 elements["auth-facebook"].addEventListener("click", () => {
     cancelSocialLogin();
-    runAuthAction(() => state.firebase.connectProvider(state.user, "facebook"), "", "Facebook");
+    if (state.facebookStatus !== "ready") {
+        state.authMessage = "Chargement de Facebook…";
+        prepareFacebookLogin().then((ready) => {
+            if (ready && elements["auth-dialog"].open && !state.busy && !isSocialUser(state.user)) {
+                state.authMessage = "Facebook est prêt. Cliquez sur le bouton Facebook pour continuer.";
+                render();
+            }
+        });
+        return;
+    }
+    runAuthAction(async () => {
+        const token = await facebookLogin();
+        return state.firebase.connectProviderCredential(state.user, "facebook", token);
+    }, "", "Facebook");
 });
 elements["auth-conflict-switch"].addEventListener("click", () => {
     elements["auth-conflict-dialog"].close();
@@ -733,7 +775,9 @@ async function start() {
         eventClick(info) {
             info.jsEvent.preventDefault();
             const event = info.event.extendedProps.occurrence;
-            if (!isUpcoming(event)) {
+            const upcoming = isUpcoming(event);
+            elements["agenda-status"].classList.toggle("past-event", !upcoming);
+            if (!upcoming) {
                 elements["agenda-status"].textContent = "Les événements passés ne peuvent pas être sélectionnés.";
                 return;
             }
