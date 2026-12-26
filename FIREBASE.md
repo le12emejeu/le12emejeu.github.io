@@ -76,6 +76,28 @@ Il suffit de choisir une des deux méthodes pour publier les règles.
 
 ### Activer la connexion Facebook
 
+La connexion Facebook est temporairement masquée et la vérification automatique
+est suspendue. Pour la tester uniquement dans un navigateur, exécuter dans sa
+console, sur le site :
+
+```js
+localStorage.setItem("facebook_active", "true");
+location.reload();
+```
+
+Pour la masquer à nouveau dans ce navigateur :
+
+```js
+localStorage.removeItem("facebook_active");
+location.reload();
+```
+
+Ce réglage reste local au navigateur et ne constitue pas une protection d'accès.
+Pour l'activer par défaut pour tous, passer `FACEBOOK_LOGIN_ENABLED_BY_DEFAULT`
+à `true` dans `agenda.js`, mettre à jour sa version dans `index.html` et publier
+les deux fichiers ensemble. Tester au préalable la connexion réelle et les
+autorisations Meta ci-dessous.
+
 1. Dans [Meta for Developers](https://developers.facebook.com/apps/), créer
    une application et ajouter le cas d'utilisation Facebook Login pour le Web.
 2. Dans [Authentication > Sign-in method](https://console.firebase.google.com/project/le12emejeu-calendrier/authentication/providers),
@@ -128,8 +150,9 @@ Firebase Authentication peut néanmoins conserver des données du compte associ�
 pas affichées dans la liste publique des participants. Une politique de
 confidentialité doit expliquer ces traitements et la suppression des données.
 
-Une connexion Google ou Facebook est nécessaire pour enregistrer ou modifier
-une réponse. Lier l'une d'elles à un compte anonyme existant conserve son
+Une connexion Google est proposée pour enregistrer ou modifier une réponse ;
+Facebook est temporairement masqué sauf activation locale. Une session Facebook déjà connectée reste
+utilisable. Lier un compte social à un compte anonyme existant conserve son
 identifiant et ses inscriptions. La liaison est demandée sur le navigateur
 d'origine lors de la prochaine réponse. Si le compte choisi
 est déjà associé à un autre compte, l'utilisateur peut annuler ou choisir ce compte après avertissement :
@@ -137,9 +160,9 @@ les réponses anonymes ne sont pas transférées et peuvent devenir inaccessible
 L'interface ne propose pas de déconnexion ; les inscriptions restent attachées
 au compte choisi. Un changement de compte ne reprend pas le pseudo d'un autre
 compte depuis le stockage local. Lors de la première réponse, le
-choix de connexion propose Google ou Facebook ; le compte local n'est plus proposé.
-La connexion est proposée lorsqu'une réponse est choisie. Le site vérifie si
-Facebook a déjà autorisé l'application. Cette vérification
+choix de connexion propose Google ; le compte local n'est plus proposé.
+La connexion est proposée lorsqu'une réponse est choisie. Si Facebook est
+réactivé, le site vérifie si Facebook a déjà autorisé l'application. Cette vérification
 dépend du navigateur et des autorisations accordées ; les boutons restent
 disponibles si elle ne fonctionne pas. Elle ne contourne pas le consentement
 initial et contacte Facebook au moment de la première réponse : ce traitement

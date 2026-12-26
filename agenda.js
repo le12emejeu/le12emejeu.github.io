@@ -16,6 +16,7 @@ const elements = Object.fromEntries([
 
 const CACHE_TIME = 2 * 60 * 60 * 1000;
 const PLANNING_LIMIT = 16;
+const FACEBOOK_LOGIN_ENABLED_BY_DEFAULT = false;
 const emptyProfile = () => ({ name: "", responses: {}, subscriptions: {} });
 const state = {
     parsed: null, selected: null, firebase: null, firebaseError: "", user: null, profile: emptyProfile(),
@@ -30,11 +31,13 @@ let pendingProviderName = "";
 let pendingResponse = null;
 let socialAttempt = 0;
 let socialAutoDisabled = false;
+let facebookLoginEnabled = FACEBOOK_LOGIN_ENABLED_BY_DEFAULT;
 let facebookPreparation = null;
 let messageTimer = null;
 
 try {
     socialAutoDisabled = localStorage.getItem("le12jeu-social-auto-disabled") === "1";
+    facebookLoginEnabled ||= localStorage.getItem("facebook_active") === "true";
 } catch (error) {
     console.warn("Impossible de lire le choix de connexion.", error);
 }
@@ -313,8 +316,10 @@ function showAuthDialog() {
     render();
     elements["auth-dialog"].showModal();
     elements[connected ? "participant-name" : "auth-google"].focus();
-    if (!connected) prepareFacebookLogin();
-    if (!connected && !state.user?.isAnonymous && !socialAutoDisabled) trySocialLogin();
+    if (!connected && facebookLoginEnabled) {
+        prepareFacebookLogin();
+        if (!state.user?.isAnonymous && !socialAutoDisabled) trySocialLogin();
+    }
 }
 
 function applyPendingResponse(name) {
@@ -421,7 +426,8 @@ function render() {
     for (const id of ["auth-google", "auth-facebook"]) {
         elements[id].disabled = state.busy || !state.authReady || !state.firebase || !navigator.onLine;
     }
-    elements["auth-facebook"].disabled ||= state.facebookStatus === "loading";
+    elements["auth-facebook"].hidden = !facebookLoginEnabled;
+    elements["auth-facebook"].disabled ||= !facebookLoginEnabled || state.facebookStatus === "loading";
     elements["auth-facebook"].textContent = state.facebookStatus === "loading"
         ? "Chargement de Facebook…" : "Se connecter avec Facebook";
     elements["auth-dialog-message"].textContent = state.authMessage;
@@ -608,6 +614,7 @@ elements["auth-google"].addEventListener("click", () => {
     runAuthAction(() => state.firebase.connectProvider(state.user, "google"), "", "Google");
 });
 elements["auth-facebook"].addEventListener("click", () => {
+    if (!facebookLoginEnabled) return;
     cancelSocialLogin();
     if (state.facebookStatus !== "ready") {
         state.authMessage = "Chargement de Facebook…";

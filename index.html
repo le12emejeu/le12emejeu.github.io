@@ -407,7 +407,7 @@
             font: inherit;
         }
         .auth-controls button:disabled { opacity: 0.55; cursor: not-allowed; }
-        #auth-providers button {
+        #auth-providers button:not([hidden]) {
             display: block;
             box-sizing: border-box;
             width: 100%;
@@ -760,7 +760,7 @@
                     <h3 id="auth-dialog-title">Choisissez comment répondre</h3>
                     <div id="auth-providers" class="auth-controls">
                         <button id="auth-google" type="button">Se connecter avec Google</button>
-                        <button id="auth-facebook" type="button">Se connecter avec Facebook</button>
+                        <button id="auth-facebook" type="button" hidden disabled>Se connecter avec Facebook</button>
                     </div>
                     <form id="auth-name-form" hidden>
                         <label for="participant-name">Prénom ou pseudo (20 caractères maximum, visible publiquement)</label>
@@ -808,6 +808,6 @@
             }
         }, 15000);
     </script>
-    <script type="module" src="./agenda.js?v=20261226-11"></script>
+    <script type="module" src="./agenda.js?v=20261226-13"></script>
 </body>
 </html>
