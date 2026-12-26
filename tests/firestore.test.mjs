@@ -16,8 +16,8 @@ before(async () => {
         projectId: "demo-le12emejeu",
         firestore: { rules: await readFile("firestore.rules", "utf8") }
     });
-    alice = environment.authenticatedContext("alice").firestore();
-    bob = environment.authenticatedContext("bob").firestore();
+    alice = environment.authenticatedContext("alice", { firebase: { sign_in_provider: "google.com" } }).firestore();
+    bob = environment.authenticatedContext("bob", { firebase: { sign_in_provider: "facebook.com" } }).firestore();
     publicDb = environment.unauthenticatedContext().firestore();
 });
 after(async () => environment?.cleanup());
@@ -59,7 +59,14 @@ test("le profil privé et les réponses publiques peuvent être mis à jour ense
     await assertSucceeds(batch.commit());
     await assertFails(getDoc(doc(bob, "profiles", "alice")));
     await assertFails(setDoc(doc(bob, "profiles", "alice"), { name: "Bob" }));
-    await assertSucceeds(setDoc(profile, { responses: { event_batch: deleteField() } }, { merge: true }));
+    const clear = writeBatch(alice);
+    clear.set(profile, { name: "Alice 2", responses: { event_batch: deleteField() } }, { merge: true });
+    clear.delete(participation);
+    await assertSucceeds(clear.commit());
+    const cleared = (await getDoc(profile)).data();
+    if (cleared.name !== "Alice 2" || cleared.responses?.event_batch || (await getDoc(participation)).exists()) {
+        throw new Error("La réponse n'a pas été effacée avec le pseudo confirmé");
+    }
     await assertFails(setDoc(profile, { name: "Alice", extra: true }));
     await assertFails(setDoc(doc(alice, "activities", "jeux-2", "subscriptions", "alice"), { ...subscription, endDate: "incorrect" }));
 });
@@ -93,7 +100,7 @@ test("abonner puis arrêter une série conserve les réponses ponctuelles des au
 });
 
 test("un nouvel utilisateur peut s'abonner sans réponse ponctuelle préalable", async () => {
-    const charlie = environment.authenticatedContext("charlie").firestore();
+    const charlie = environment.authenticatedContext("charlie", { firebase: { sign_in_provider: "google.com" } }).firestore();
     const profile = doc(charlie, "profiles", "charlie");
     const first = doc(charlie, "events", "event_new", "participations", "charlie");
     const activity = doc(charlie, "activities", "tests-2", "subscriptions", "charlie");
@@ -116,4 +123,34 @@ test("les pseudos de 20 caractères sont acceptés, mais pas ceux de 21 caractè
     await assertFails(setDoc(mine, { ...going, name: "a".repeat(21) }));
     await assertFails(setDoc(activity, { ...subscription, name: "a".repeat(21) }));
     await assertSucceeds(setDoc(mine, { ...going, name: "é".repeat(20) }));
+});
+
+test("les comptes anonymes ne peuvent pas écrire, même sur leurs propres anciennes données", async () => {
+    const uid = "ancien";
+    const anonymous = environment.authenticatedContext(uid, { firebase: { sign_in_provider: "anonymous" } }).firestore();
+    const google = environment.authenticatedContext(uid, { firebase: { sign_in_provider: "google.com" } }).firestore();
+    const facebook = environment.authenticatedContext(uid, { firebase: { sign_in_provider: "facebook.com" } }).firestore();
+    const password = environment.authenticatedContext(uid, { firebase: { sign_in_provider: "password" } }).firestore();
+    await environment.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        await setDoc(doc(db, "profiles", uid), { name: "Alice" });
+        await setDoc(doc(db, "events", "event_ancien", "participations", uid), going);
+        await setDoc(doc(db, "activities", "ancien-2", "subscriptions", uid), subscription);
+    });
+    const paths = [
+        ["profiles", uid],
+        ["events", "event_ancien", "participations", uid],
+        ["activities", "ancien-2", "subscriptions", uid]
+    ];
+    const values = [{ name: "Alice" }, going, subscription];
+    await assertSucceeds(getDoc(doc(anonymous, ...paths[0])));
+    for (let i = 0; i < paths.length; i++) {
+        await assertFails(setDoc(doc(anonymous, ...paths[i]), values[i]));
+        await assertFails(deleteDoc(doc(anonymous, ...paths[i])));
+        await assertFails(setDoc(doc(password, ...paths[i]), values[i]));
+        await assertSucceeds(setDoc(doc(google, ...paths[i]), values[i]));
+        await assertSucceeds(setDoc(doc(facebook, ...paths[i]), values[i]));
+        await assertSucceeds(deleteDoc(doc(google, ...paths[i])));
+        await assertFails(setDoc(doc(anonymous, ...paths[i]), values[i]));
+    }
 });

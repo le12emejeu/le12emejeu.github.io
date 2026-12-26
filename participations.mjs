@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
-    FacebookAuthProvider, getAuth, GoogleAuthProvider, linkWithPopup, onIdTokenChanged, signInAnonymously,
+    FacebookAuthProvider, getAuth, GoogleAuthProvider, linkWithCredential, linkWithPopup, onIdTokenChanged,
     signInWithCredential, signInWithPopup, signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
@@ -25,10 +25,6 @@ export async function currentIdentity() {
     return auth.currentUser;
 }
 
-export async function identity() {
-    return await currentIdentity() || (await signInAnonymously(auth)).user;
-}
-
 export function observeIdentity(callback) {
     return onIdTokenChanged(auth, callback);
 }
@@ -44,6 +40,24 @@ export async function connectProvider(user, providerName) {
     } catch (error) {
         if (error.code === "auth/credential-already-in-use") {
             pendingProviderSwitch = { Provider, credential: Provider.credentialFromError(error) };
+            return null;
+        }
+        throw error;
+    }
+}
+
+export async function connectProviderCredential(user, providerName, token) {
+    const Provider = { google: GoogleAuthProvider, facebook: FacebookAuthProvider }[providerName];
+    if (!Provider || !token) throw new Error("Identifiant de connexion invalide.");
+    const credential = Provider.credential(token);
+    pendingProviderSwitch = null;
+    try {
+        return (user?.isAnonymous
+            ? await linkWithCredential(user, credential)
+            : await signInWithCredential(auth, credential)).user;
+    } catch (error) {
+        if (error.code === "auth/credential-already-in-use") {
+            pendingProviderSwitch = { Provider, credential };
             return null;
         }
         throw error;
@@ -106,9 +120,9 @@ export async function saveResponse(user, event, name, status, expiredIds = []) {
     return response;
 }
 
-export async function clearResponse(user, event) {
+export async function clearResponse(user, event, name) {
     const batch = writeBatch(db);
-    batch.set(profileRef(user.uid), { responses: { [event.id]: deleteField() } }, { merge: true });
+    batch.set(profileRef(user.uid), { name, responses: { [event.id]: deleteField() } }, { merge: true });
     batch.delete(registrationRef(event.id, user.uid));
     await batch.commit();
 }

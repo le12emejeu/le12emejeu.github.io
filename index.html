@@ -372,6 +372,15 @@
 
         .upcoming-events h3 { margin: 0 0 10px; }
         .upcoming-summary { padding: 9px; background: #e0f2f1; border-radius: 6px; }
+        .planning-link {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #1565c0;
+            cursor: pointer;
+            font: inherit;
+            text-decoration: underline;
+        }
         .planning-list { display: grid; gap: 12px; }
         .planning-event { margin: 0; }
         .planning-event-date { margin: 0 0 6px; color: #00695c; }
@@ -397,6 +406,19 @@
             font: inherit;
         }
         .auth-controls button:disabled { opacity: 0.55; cursor: not-allowed; }
+        #auth-providers button {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px 12px;
+            border: 1px solid #1565c0;
+            background: #1565c0;
+            color: #fff;
+            font-weight: 600;
+        }
+        #auth-providers button:hover:not(:disabled) { background: #0d47a1; }
+        #auth-providers button:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
         .participation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
         .upcoming-events button.action {
             padding: 8px 12px;
@@ -411,6 +433,8 @@
         .upcoming-events .participation-actions button.action:hover:not(:disabled) { background: #0d47a1; }
         .upcoming-events .participation-actions button[aria-pressed="false"] { background: #dbeafe; color: #123b70; }
         .upcoming-events .participation-actions button[aria-pressed="false"]:hover:not(:disabled) { background: #bfdbfe; }
+        .upcoming-events .participation-actions.has-response button[aria-pressed="false"] { background: #e5e7eb; color: #374151; }
+        .upcoming-events .participation-actions.has-response button[aria-pressed="false"]:hover:not(:disabled) { background: #d1d5db; }
         .upcoming-events .participation-actions button[aria-pressed="true"] { background: #1565c0; color: #fff; }
         .upcoming-events button:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
         .upcoming-events button:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -446,6 +470,8 @@
         }
         #nickname-cancel { background: #e2e8f0; color: #1e293b; }
         #nickname-save { background: #1565c0; color: #fff; }
+        #auth-cancel { background: #e2e8f0; color: #1e293b; }
+        #auth-submit { background: #1565c0; color: #fff; }
         .nickname-dialog button:disabled { opacity: 0.55; cursor: not-allowed; }
         .nickname-status { min-height: 1.4em; color: #9a3412; }
         .recurrence-dialog { width: min(460px, calc(100% - 32px)); padding: 22px; border: 1px solid #cbd5e1; border-radius: 12px; }
@@ -711,7 +737,7 @@
                 </div>
                 <section class="upcoming-events" id="upcoming-events" aria-labelledby="upcoming-title">
                     <h3 id="upcoming-title">Prochains événements</h3>
-                    <p>Sélectionnez un événement dans l'agenda pour voir le détail.</p>
+                    <p>Sélectionnez un événement dans l'agenda pour voir le détail ou activer le mode <button id="open-planning" class="planning-link" type="button" disabled>planning</button> pour voir tous les prochains événements.</p>
                     <p id="agenda-status" role="status">Chargement des événements…</p>
                     <div id="upcoming-event" hidden>
                         <p class="upcoming-summary">
@@ -721,33 +747,35 @@
                         <div id="participation-actions" class="participation-actions"></div>
                         <div id="participant-controls">
                             <div class="auth-controls">
-                                <p id="auth-status" role="status">Chargement de la connexion…</p>
-                                <button id="auth-google" type="button" disabled>Se connecter avec Google</button>
-                                <button id="auth-facebook" type="button" disabled>Se connecter avec Facebook</button>
-                                <button id="auth-signout" type="button" hidden>Se déconnecter</button>
+                                <p id="auth-status" role="status" data-state="loading">Chargement de la connexion…</p>
                                 <p id="auth-message" class="participation-message" role="status"></p>
-                            </div>
-                            <div id="participant-name-entry">
-                                <label for="participant-name">Votre prénom ou pseudo (20 caractères maximum, visible publiquement)</label><br>
-                                <input id="participant-name" type="text" maxlength="20" autocomplete="nickname">
                             </div>
                             <button id="participant-name-display" class="participant-name-display" type="button" aria-haspopup="dialog" hidden></button>
                             <p id="participation-message" class="participation-message" role="status"></p>
                         </div>
                     </div>
                 </section>
-                <dialog id="recurrence-dialog" class="recurrence-dialog" aria-labelledby="recurrence-title">
-                    <h3 id="recurrence-title">Participer à cet événement</h3>
-                    <p>Vous pourrez modifier votre réponse pour chaque événement.</p>
-                    <button id="recurrence-once" type="button">Cet événement uniquement</button>
-                    <button id="recurrence-all" type="button"></button>
-                    <button id="recurrence-cancel" type="button">Annuler</button>
+                <dialog id="auth-dialog" class="nickname-dialog" aria-labelledby="auth-dialog-title">
+                    <h3 id="auth-dialog-title">Choisissez comment répondre</h3>
+                    <div id="auth-providers" class="auth-controls">
+                        <button id="auth-google" type="button">Se connecter avec Google</button>
+                        <button id="auth-facebook" type="button">Se connecter avec Facebook</button>
+                    </div>
+                    <form id="auth-name-form" hidden>
+                        <label for="participant-name">Prénom ou pseudo (20 caractères maximum, visible publiquement)</label>
+                        <input id="participant-name" type="text" maxlength="20" autocomplete="nickname" required>
+                        <div class="nickname-dialog-actions">
+                            <button id="auth-submit" type="submit">Continuer</button>
+                        </div>
+                    </form>
+                    <p id="auth-dialog-message" class="nickname-status" role="status"></p>
+                    <button id="auth-cancel" type="button">Annuler</button>
                 </dialog>
                 <dialog id="auth-conflict-dialog" class="recurrence-dialog" aria-labelledby="auth-conflict-title">
                     <h3 id="auth-conflict-title">Compte déjà utilisé</h3>
                     <p>Ce compte possède déjà ses propres inscriptions. En continuant, les réponses anonymes de ce navigateur ne seront pas transférées et pourraient devenir inaccessibles. Elles resteront visibles jusqu'à leur suppression.</p>
                     <button id="auth-conflict-switch" type="button">Continuer avec ce compte</button>
-                    <button id="auth-conflict-cancel" type="button">Rester en mode anonyme</button>
+                    <button id="auth-conflict-cancel" type="button">Annuler</button>
                 </dialog>
                 <dialog id="nickname-dialog" class="nickname-dialog" aria-labelledby="nickname-title">
                     <form id="nickname-form">
@@ -769,6 +797,16 @@
         <p>&copy; 2027 Association Le 12ème Jeu - Ambarès-et-Lagrave</p>
     </footer>
 
-    <script type="module" src="./agenda.js"></script>
+    <script>
+        setTimeout(() => {
+            const status = document.getElementById("auth-status");
+            if (status.dataset.state === "loading") {
+                status.dataset.state = "timeout";
+                status.textContent = "Connexion indisponible ou trop lente. Rechargez la page et vérifiez votre connexion.";
+                console.error("Initialisation de la connexion non terminée après 15 secondes : vérifiez le chargement d'agenda.js et de Firebase.");
+            }
+        }, 15000);
+    </script>
+    <script type="module" src="./agenda.js?v=20261226-9"></script>
 </body>
 </html>

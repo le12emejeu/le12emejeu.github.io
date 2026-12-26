@@ -3,14 +3,17 @@
 ## Préparer Firebase avant publication
 
 1. Dans le projet `le12emejeu-calendrier`, créer une base Cloud Firestore et activer
-   Authentication > Sign-in method > Anonyme. Ne pas activer la suppression
-   automatique des comptes anonymes après 30 jours : elle rendrait les
-   inscriptions récurrentes difficiles à gérer.
+   Authentication > Sign-in method > Google et Facebook. Vérifier que
+   `le12emejeu.github.io` figure dans les domaines autorisés d'Authentication.
+   Les comptes anonymes existants peuvent être liés à Google ou Facebook tant
+   que leur session existe. Ne pas supprimer ces comptes ou activer leur
+   suppression automatique avant la migration.
 2. Publier le contenu de [firestore.rules](firestore.rules) dans Firestore,
    en suivant les étapes ci-dessous. Ne pas conserver les règles ouvertes du
    mode test. Tester les règles avant de les publier avec les commandes ci-dessous.
-   La désactivation d'une réponse pour une séance récurrente nécessite ces
-   règles actualisées : les publier avant la nouvelle version du site.
+   Les nouvelles règles refusent les écritures anonymes : publier le site et
+   les règles ensemble. Les anciennes versions du site ne pourront plus
+   enregistrer de réponses anonymes après la publication des règles.
    Le nouveau format de profil ne reprend pas automatiquement les anciennes
    inscriptions : supprimer uniquement les données de test devenues inutiles
    dans Firestore avant la mise en service. Ne pas supprimer la base ni les
@@ -31,6 +34,11 @@
 4. Vérifier la connexion et les inscriptions depuis
    `https://le12emejeu.github.io`, puis surveiller l'utilisation et configurer
    des alertes budgétaires. Une alerte ne bloque pas les dépenses.
+   Publier ensemble `index.html`, `agenda.js`, `participations.mjs` et
+   `social-login.mjs` : une
+   ancienne version de l'agenda ne peut pas initialiser les nouveaux boutons
+   de connexion. Lors d'une mise à jour de ces modules, modifier également
+   leur paramètre de version dans les URL afin d'éviter un cache obsolète.
 
 ### Publier les règles dans la console Firebase
 
@@ -66,6 +74,26 @@ npx firebase deploy --only firestore:rules --project le12emejeu-calendrier
 
 Il suffit de choisir une des deux méthodes pour publier les règles.
 
+### Activer la connexion Facebook
+
+1. Dans [Meta for Developers](https://developers.facebook.com/apps/), créer
+   une application et ajouter le cas d'utilisation Facebook Login pour le Web.
+2. Dans [Authentication > Sign-in method](https://console.firebase.google.com/project/le12emejeu-calendrier/authentication/providers),
+   activer Facebook et saisir l'identifiant et le secret de l'application Meta.
+   Le secret doit rester dans la console Firebase : ne pas le placer dans le
+   code, GitHub ou une page publique.
+3. Dans les paramètres Facebook Login de Meta, autoriser l'URI de redirection
+   OAuth affichée par Firebase :
+   `https://le12emejeu-calendrier.firebaseapp.com/__/auth/handler`.
+   Configurer l'URL du site `https://le12emejeu.github.io/` et les informations
+   demandées par Meta, notamment la politique de confidentialité et la
+   suppression des données.
+4. Tester avec un compte autorisé en mode développement, puis passer
+   l'application Meta en mode public après avoir rempli ses exigences
+   éventuelles de vérification ou de révision. Sans cette étape, la connexion
+   peut rester limitée aux comptes de test et aux rôles de l'application.
+   Vérifier ensuite la connexion sur le site HTTPS publié.
+
 La configuration Web Firebase est publique : elle identifie le projet, mais
 ne protège pas la base. Ne jamais placer de clé privée de compte de service dans
 le dépôt. Restreindre la clé API aux API Firebase nécessaires et limiter les
@@ -84,8 +112,49 @@ modérer les données. Le projet n'utilise ni App Check, ni reCAPTCHA, ni Analyt
 Les pseudos sont limités à 20 caractères et, comme les inscriptions, sont
 publics, y compris les réponses « Peut-être » et « Absent ». Indiquer cette
 visibilité aux participants et prévoir un contact pour demander la suppression.
+Le site ne copie pas l'adresse e-mail, la photo ni le nom Google ou Facebook dans Firestore ;
+Firebase Authentication peut néanmoins conserver des données du compte associé
+(notamment e-mail, nom et URL de photo). Les données d'authentification ne sont
+pas affichées dans la liste publique des participants. Une politique de
+confidentialité doit expliquer ces traitements et la suppression des données.
+
+Une connexion Google ou Facebook est nécessaire pour enregistrer ou modifier
+une réponse. Lier l'une d'elles à un compte anonyme existant conserve son
+identifiant et ses inscriptions. La liaison est demandée sur le navigateur
+d'origine lors de la prochaine réponse. Si le compte choisi
+est déjà associé à un autre compte, l'utilisateur peut annuler ou choisir ce compte après avertissement :
+les réponses anonymes ne sont pas transférées et peuvent devenir inaccessibles.
+L'interface ne propose pas de déconnexion ; les inscriptions restent attachées
+au compte choisi. Un changement de compte ne reprend pas le pseudo d'un autre
+compte depuis le stockage local. Lors de la première réponse, le
+choix de connexion propose Google ou Facebook ; le compte local n'est plus proposé.
+La connexion est proposée lorsqu'une réponse est choisie. Le site vérifie si
+Facebook a déjà autorisé l'application. Cette vérification
+dépend du navigateur et des autorisations accordées ; les boutons restent
+disponibles si elle ne fonctionne pas. Elle ne contourne pas le consentement
+initial et contacte Facebook au moment de la première réponse : ce traitement
+doit être décrit dans la politique de confidentialité. Après une déconnexion
+effectuée avec une ancienne version du site, la vérification reste désactivée
+sur ce navigateur jusqu'à une nouvelle connexion volontaire.
+Les sessions anonymes existantes peuvent encore lire leur profil pour préparer
+la liaison, mais ne peuvent plus modifier leurs données. Un compte connecté sans
+pseudo doit en confirmer un : le nom fourni par Google ou Facebook est proposé
+par défaut s'il est disponible, limité à 20 caractères et modifiable avant
+enregistrement. Le même compte Google ou Facebook permet ensuite de
+retrouver ses réponses sur un autre navigateur ou appareil.
+
+Le site ne propose pas d'associer Google et Facebook ni de fusionner leurs
+inscriptions : utiliser le même fournisseur pour retrouver ses réponses.
+Selon le réglage Firebase relatif aux comptes par adresse e-mail, un même e-mail
+peut empêcher la création du second compte ; dans ce cas, utiliser le fournisseur
+d'origine. Pour permettre deux comptes distincts avec la même adresse,
+configurer l'option correspondante dans les paramètres Authentication après
+avoir examiné ses [conséquences](https://support.google.com/firebase/answer/9134820?hl=fr)
+pour les autres applications du projet. Le comportement des comptes déjà
+associés dépend de Firebase.
+
 Les inscriptions récurrentes restent jusqu'à leur suppression. Si un utilisateur
-perd sa session anonyme ou change d'appareil, il ne peut pas récupérer ses
+perd sa session anonyme non liée ou change d'appareil, il ne peut pas récupérer ses
 inscriptions : l'association peut supprimer les documents concernés dans la
 console Firestore, y compris son profil dans `profiles`, ses participations et
 ses abonnements. Supprimer un document parent ne supprime pas automatiquement
@@ -109,17 +178,24 @@ réponses passées sont retirées du profil personnel lorsque celui-ci approche 
 sa limite, mais leurs documents publics restent dans Firestore. Le profil est
 limité à 500 réponses ponctuelles et 100 abonnements.
 
-## Activités récurrentes
+## Réponses aux événements
 
 En vue Calendrier, le site affiche le prochain événement sous l'agenda ;
 sélectionner un autre événement à venir pour voir son détail et répondre. La
 vue Planning permet de répondre directement aux 16 prochains événements.
-Un second clic sur une réponse la désactive. Pour une inscription récurrente,
-la désactivation ne concerne que la séance choisie : une exception « pas
-répondu » est conservée dans Firestore sans modifier les autres séances.
+Chaque réponse concerne une seule séance ; un second clic sur la même réponse
+la désactive. La création et l'arrêt des abonnements récurrents ne sont plus
+proposés dans l'interface.
 
-Dans la description de chaque séance concernée dans Google Agenda, ajouter
-exactement un marqueur adapté à l'activité :
+Les anciens abonnements ne sont pas supprimés automatiquement et restent pris
+en compte tant qu'ils existent dans Firestore. Pour repartir sans abonnement
+récurrent, supprimer les données de test concernées, y compris les documents
+des sous-collections et les profils. Ne pas supprimer la base Firestore ni les
+événements Google Agenda.
+
+### Marqueurs d'activité existants
+
+Les marqueurs existants restent reconnus pour les anciens abonnements :
 
 ```text
 [TAG:mardi-soir]
@@ -134,9 +210,8 @@ deux formats dans une même description.
 Le nom doit contenir 1 à 40 caractères minuscules non accentués, chiffres ou
 tirets, et commencer par une lettre ou un chiffre. Utiliser le même marqueur
 pour les séries et événements isolés de la même activité, y compris les
-exceptions qui ont leur propre description. Les abonnements sont séparés par
-activité et jour de semaine ; seuls les mardis, vendredis et dimanches les
-proposent. Une séance sans marqueur reste inscrivable individuellement.
+exceptions qui ont leur propre description. Les anciens abonnements sont séparés
+par activité et jour de semaine. Une séance sans marqueur reste inscrivable individuellement.
 Changer le marqueur d'une activité existante la traite comme une nouvelle
 activité et ne transfère pas ses abonnements.
 
@@ -147,14 +222,6 @@ La publication du site doit ensuite réussir pour que les changements soient
 visibles. Les inscriptions sont liées aux UID et aux identifiants
 d'occurrence ICS : supprimer et recréer un événement dans Google Agenda peut
 donc lui attribuer une nouvelle identité.
-
-Un abonnement ajoute automatiquement les futures séances correspondantes à
-partir du jour de l'inscription. Une réponse ponctuelle « Présent », « Peut-être »
-ou « Absent » prend le dessus pour une séance. Annuler cette réponse rétablit
-l'abonnement ou l'absence de réponse. L'arrêt de la récurrence prend effet à
-partir de la date sélectionnée, sans effacer les réponses ponctuelles. Lors d'un
-nouvel abonnement, la réponse ponctuelle de l'événement sélectionné est retirée ;
-les autres réponses restent inchangées.
 
 ## Vérification locale
 

@@ -1,8 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "test": "node --test tests/agenda.test.mjs tests/validate-agenda.test.mjs",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-le12emejeu \"node --test tests/firestore.test.mjs\""
+    "test": "node --test tests/agenda.test.mjs tests/validate-agenda.test.mjs tests/social-login.test.mjs",
+    "test:rules": "firebase emulators:exec --only auth,firestore --project demo-le12emejeu \"node --test tests/firestore.test.mjs tests/auth-integration.test.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.0",
