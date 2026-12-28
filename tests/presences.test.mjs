@@ -24,6 +24,25 @@ test("les réponses renseignées sont associées aux dates, sans compter les cel
     ]);
 });
 
+test("les notes et réponses suivent les dates après suppression de la colonne B", () => {
+    const text = 'Prénom,Ven 08/01,Mar 12/01\n"Note, remarque","Jeux prévus\nà 19h",\nAlice,Oui,Non\nBob,,Peut-être\n';
+    const result = parsePresences(text, now);
+    assert.deepEqual([...result.notes], [["2027-01-08", "Jeux prévus\nà 19h"]]);
+    assert.deepEqual([...result.dates.get("2027-01-08").values()], [{ name: "Alice", status: "going" }]);
+    assert.deepEqual([...result.dates.get("2027-01-12").values()], [
+        { name: "Alice", status: "absent" }, { name: "Bob", status: "maybe" }
+    ]);
+});
+
+test("les notes fonctionnent aussi avec l'ancienne colonne B et sans ligne de remarque", () => {
+    const old = parsePresences(`${header}\n"Note, remarque",,Ancien format,\nAlice,,Oui,\n`, now);
+    assert.equal(old.notes.get("2027-01-08"), "Ancien format");
+    const noNote = parsePresences("Prénom,Ven 08/01\nAlice,Oui\n", now);
+    assert.equal(noNote.notes.size, 0);
+    assert.equal(noNote.dates.get("2027-01-08").size, 1);
+    assert.throws(() => parsePresences('Prénom,Ven 08/01\n"Note, remarque",A\nNote,B\n', now), /Plusieurs lignes/);
+});
+
 test("les dates sans année sont limitées aux dix prochains mois et vérifient le jour", () => {
     const result = parsePresences(
         "Prénom,Jeux apportés / Note,Mar 22/12,Ven 08/01,Sam 11/09,Mar 30/11,Mar 08/01\nNote,,,,,,",

@@ -1,4 +1,4 @@
-import { parisDate } from "./agenda-core.mjs?v=20261228-2";
+import { parisDate } from "./agenda-core.mjs?v=20261228-5";
 
 const weekdays = new Map([
     ["dim", 0], ["lun", 1], ["mar", 2], ["mer", 3],

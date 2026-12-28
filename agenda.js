@@ -1,8 +1,8 @@
 import {
     attendanceGroups, formatEventTitle, formatOccurrence, formatPlanningOccurrence, isUpcoming,
     occurrencesBetween, parseCalendar, upcomingOccurrences
-} from "./agenda-core.mjs?v=20261228-2";
-import { parsePresences } from "./presences.mjs?v=20261228-4";
+} from "./agenda-core.mjs?v=20261228-5";
+import { parsePresences } from "./presences.mjs?v=20261228-5";
 
 const elements = Object.fromEntries([
     "agenda-status", "upcoming-event", "event-count", "event-title", "event-datetime", "event-note",
@@ -12,10 +12,11 @@ const elements = Object.fromEntries([
 
 const SHEET_EXPORT = "https://docs.google.com/spreadsheets/d/1mBfiurj-t1JUF8lpnIUoWOXCvgRxcJZCRxQk9WnX4z8/export?format=csv";
 const REFRESH_INTERVAL = 5 * 60 * 1000;
+const RETRY_DELAY = 5000;
 const state = {
     parsed: null, selected: null, planning: false, planningEvents: [],
     presences: null, notes: new Map(), presenceError: false, presenceLoading: true, presenceWarning: "",
-    lastFetch: 0, pending: null, planningSignature: ""
+    lastFetch: 0, pending: null, retryTimer: null, planningSignature: ""
 };
 let calendar = null;
 
@@ -47,21 +48,32 @@ function updateUpcoming() {
     }
 }
 
-async function loadPresences(force = false) {
+async function loadPresences(force = false, retry = false) {
     if (state.pending) return state.pending;
     if (!force && Date.now() - state.lastFetch < REFRESH_INTERVAL) return;
+    clearTimeout(state.retryTimer);
+    state.retryTimer = null;
     state.lastFetch = Date.now();
     state.presenceLoading = true;
     render();
     state.pending = (async () => {
+        let retryable = true;
         try {
             const response = await fetch(SHEET_EXPORT, {
                 cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(15000)
             });
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            if (!response.ok) {
+                retryable = response.status === 429 || response.status >= 500;
+                throw new Error(`HTTP ${response.status}`);
+            }
             const contentType = response.headers.get("content-type") || "";
-            if (contentType.includes("text/html")) throw new Error("Le document ne fournit pas de fichier CSV public.");
-            const result = parsePresences(await response.text());
+            if (contentType.includes("text/html")) {
+                retryable = false;
+                throw new Error("Le document ne fournit pas de fichier CSV public.");
+            }
+            const text = await response.text();
+            retryable = false;
+            const result = parsePresences(text);
             state.presences = result.dates;
             state.notes = result.notes;
             state.presenceWarning = result.ignoredHeaders.length
@@ -74,6 +86,12 @@ async function loadPresences(force = false) {
             state.notes = new Map();
             state.presenceError = true;
             state.presenceWarning = "";
+            if (retryable && !retry) {
+                state.retryTimer = setTimeout(() => {
+                    state.retryTimer = null;
+                    loadPresences(true, true);
+                }, RETRY_DELAY);
+            }
         } finally {
             state.presenceLoading = false;
             state.pending = null;
@@ -105,6 +123,7 @@ function updateCalendar() {
 function documentMessage(element, prefix) {
     const link = elements["sheet-link"].cloneNode(true);
     link.removeAttribute("id");
+    link.classList.remove("btn", "btn-agenda");
     link.textContent = "document de disponibilités";
     element.replaceChildren(document.createTextNode(prefix), link, document.createTextNode("."));
 }

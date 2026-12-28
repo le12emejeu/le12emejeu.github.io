@@ -2,9 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import ICAL from "ical.js";
 import {
-    activeSubscription, activityFromDescription, attendanceForEvent, attendanceGroups, formatEventTitle, formatOccurrence, formatPlanningOccurrence,
-    isUpcoming, occurrencesBetween, parseCalendar, participantsForEvent, responseForEvent,
-    withoutActivityMarker, oneMonthAfter, upcomingOccurrences
+    attendanceGroups, formatEventTitle, formatOccurrence, formatPlanningOccurrence,
+    isUpcoming, occurrencesBetween, parseCalendar, withoutActivityMarker, upcomingOccurrences
 } from "../agenda-core.mjs";
 
 const timezone = `BEGIN:VTIMEZONE
@@ -40,7 +39,6 @@ END:VEVENT`);
     assert.deepEqual(occurrences.map((event) => event.actualDate.toISOString()), [
         "2027-03-23T18:00:00.000Z", "2027-03-30T17:00:00.000Z"
     ]);
-    assert.equal(occurrences[0].recurringKey, "soiree-jeux-2");
     assert.match(formatOccurrence(occurrences[1]), /19:00|19 h 00|19h00/);
     assert.doesNotMatch(formatOccurrence(occurrences[1]), /heure de Paris/);
     assert.equal(occurrences[0].description, "Jeux");
@@ -82,7 +80,6 @@ END:VEVENT`);
     assert.equal(moved.length, 2);
     assert.equal(moved[1].id, original[1].id);
     assert.equal(moved[1].date, "2027-03-31");
-    assert.equal(moved[1].recurringKey, null);
 });
 
 test("les exclusions et annulations ne sont pas proposées à l'inscription", () => {
@@ -107,54 +104,6 @@ END:VCALENDAR`;
     assert.deepEqual(upcomingOccurrences(ICAL, parsed, 20, start).events.map((event) => event.date), ["2027-03-23"]);
 });
 
-test("les inscriptions ponctuelles et les exceptions se combinent sans doublon", () => {
-    const subs = [{ id: "alice", name: "Alice", version: "v1" }, { id: "bob", name: "Bob", version: "v2" }];
-    const registrations = [
-        { id: "alice", name: "Alice", status: "absent", subscriptionVersion: "v1" },
-        { id: "bob", name: "Bobby", status: "going" },
-        { id: "eve", name: "Eve", status: "going" }
-    ];
-    assert.deepEqual([...participantsForEvent(registrations, subs)], [["bob", "Bobby"], ["eve", "Eve"]]);
-    subs[0].version = "v3";
-    assert.equal(participantsForEvent(registrations, subs).get("alice"), "Alice");
-});
-
-test("les réponses ponctuelles priment sur la récurrence et l'arrêt exclut la date choisie", () => {
-    const subscription = { name: "Alice", startDate: "2027-03-01", endDate: "2027-03-30" };
-    const event = { id: "event", recurringKey: "jeux-2", date: "2027-03-23" };
-    assert.equal(activeSubscription(subscription, event.date), true);
-    assert.equal(responseForEvent(event, {}, { "jeux-2": subscription }), "going");
-    assert.equal(responseForEvent(event, { event: { status: "maybe" } }, { "jeux-2": subscription }), "maybe");
-    assert.equal(responseForEvent({ ...event, date: "2027-03-30" }, {}, { "jeux-2": subscription }), null);
-    assert.equal(responseForEvent({ ...event, date: "2027-03-30" }, { event: { status: "absent" } }, { "jeux-2": subscription }), "absent");
-});
-
-test("désactiver une réponse récurrente exclut uniquement la séance des participants", () => {
-    const subscription = { id: "alice", name: "Alice", startDate: "2027-03-01", endDate: "" };
-    const event = { id: "event", recurringKey: "jeux-2", date: "2027-03-23" };
-    const registrations = [{ id: "alice", name: "Alice", status: "unanswered" }];
-    assert.equal(responseForEvent(event, { event: { status: "unanswered" } }, { "jeux-2": subscription }), "unanswered");
-    assert.equal(attendanceForEvent(event, registrations, [subscription]).size, 0);
-    assert.equal(participantsForEvent(registrations, [subscription]).size, 0);
-    const next = { ...event, id: "next", date: "2027-03-30" };
-    assert.equal(responseForEvent(next, { event: { status: "unanswered" } }, { "jeux-2": subscription }), "going");
-    assert.equal(attendanceForEvent(next, [], [subscription]).get("alice").status, "going");
-    assert.equal(attendanceForEvent(event, registrations, []).size, 0);
-});
-
-test("le détail regroupe chaque utilisateur par réponse, y compris les absents", () => {
-    const event = { date: "2027-03-23" };
-    const subscriptions = [{ id: "alice", name: "Alice", startDate: "2027-03-01", endDate: "" }];
-    const registrations = [
-        { id: "alice", name: "Alice", status: "maybe", subscriptionVersion: "" },
-        { id: "bob", name: "Bob", status: "absent", subscriptionVersion: "" }
-    ];
-    assert.deepEqual([...attendanceForEvent(event, registrations, subscriptions)], [
-        ["alice", { name: "Alice", status: "maybe" }],
-        ["bob", { name: "Bob", status: "absent" }]
-    ]);
-});
-
 test("les groupes du planning comptent et trient les participants dans chaque état", () => {
     const groups = attendanceGroups(new Map([
         ["zoe", { name: "Zoé", status: "going" }],
@@ -168,51 +117,14 @@ test("les groupes du planning comptent et trient les participants dans chaque é
     ]);
 });
 
-test("seuls les marqueurs uniques activent une activité", () => {
-    assert.equal(activityFromDescription("[TAG:jeux]"), "jeux");
-    assert.equal(activityFromDescription("[12J-ACTIVITE:jeux]"), "jeux");
-    assert.equal(activityFromDescription("[TAG:jeux] [12J-ACTIVITE:autre]"), null);
+test("les marqueurs d'activité sont masqués dans les descriptions", () => {
     assert.equal(withoutActivityMarker("bonjour [TAG:jeux]"), "bonjour");
-});
-
-test("les marqueurs proposés activent les inscriptions des jours correspondants", () => {
-    const occurrences = expand(`BEGIN:VEVENT
-UID:mardi
-DTSTART;TZID=Europe/Paris:20270323T190000
-DESCRIPTION:[TAG:mardi-soir]
-SUMMARY:Mardi
-END:VEVENT
-BEGIN:VEVENT
-UID:vendredi
-DTSTART;TZID=Europe/Paris:20270326T190000
-DESCRIPTION:[TAG:vendredi-soir]
-SUMMARY:Vendredi
-END:VEVENT
-BEGIN:VEVENT
-UID:dimanche
-DTSTART;TZID=Europe/Paris:20270328T140000
-DESCRIPTION:[TAG:dimanche-apem]
-SUMMARY:Dimanche
-END:VEVENT
-BEGIN:VEVENT
-UID:mercredi
-DTSTART;TZID=Europe/Paris:20270324T190000
-DESCRIPTION:[TAG:mardi-soir]
-SUMMARY:Mercredi
-END:VEVENT`);
-    assert.deepEqual(occurrences.map((event) => event.recurringKey), [
-        "mardi-soir-2", null, "vendredi-soir-5", "dimanche-apem-0"
-    ]);
 });
 
 test("les événements passés sont exclus, sauf une journée entière encore en cours", () => {
     const now = new Date("2027-03-23T19:00:00Z");
     assert.equal(isUpcoming({ allDay: false, actualDate: new Date("2027-03-23T18:00:00Z") }, now), false);
     assert.equal(isUpcoming({ allDay: true, date: "2027-03-23" }, now), true);
-});
-
-test("l'expiration un mois après est bornée à la fin du mois suivant", () => {
-    assert.equal(oneMonthAfter(new Date("2027-01-31T19:00:00Z")).toISOString(), "2027-02-28T19:00:00.000Z");
 });
 
 test("les vingt prochains événements peuvent être espacés de plusieurs années", () => {

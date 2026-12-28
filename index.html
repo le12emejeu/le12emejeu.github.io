@@ -316,6 +316,10 @@
             font-size: 0.8rem;
         }
 
+        .calendar-sheet-action .btn {
+            display: inline-block;
+        }
+
         .calendar-wrapper {
             position: relative;
             width: 100%;
@@ -607,7 +611,9 @@
                     </div>
                 </div>
                 <p style="font-size: 0.9rem; margin-top: 0; margin-bottom: 10px; color: #64748b;">Pensez à vérifier l'agenda pour confirmer les dates et horaires ! <span id="calendar-instruction">Cliquez sur une date pour voir les détails.</span></p>
-                <p>Pour indiquer ou modifier vos disponibilités, <a id="sheet-link" href="https://docs.google.com/spreadsheets/d/1mBfiurj-t1JUF8lpnIUoWOXCvgRxcJZCRxQk9WnX4z8/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" title="Ouvre le document dans un nouvel onglet">renseignez le document de disponibilités</a>.</p>
+                <div class="calendar-sheet-action">
+                    <a id="sheet-link" href="https://docs.google.com/spreadsheets/d/1mBfiurj-t1JUF8lpnIUoWOXCvgRxcJZCRxQk9WnX4z8/edit?usp=drivesdk" class="btn btn-agenda" target="_blank" rel="noopener noreferrer" title="Ouvre le document dans un nouvel onglet">Indiquez ou modifiez vos disponibilités</a>
+                </div>
                 <p id="presence-status" class="participation-message" role="status"></p>
                 <div class="calendar-wrapper">
                     <div id="fullcalendar-agenda">Chargement du calendrier...</div>
@@ -638,6 +644,6 @@
         <p>&copy; 2027 Association Le 12ème Jeu - Ambarès-et-Lagrave</p>
     </footer>
 
-    <script type="module" src="./agenda.js?v=20261228-4"></script>
+    <script type="module" src="./agenda.js?v=20261228-6"></script>
 </body>
 </html>
