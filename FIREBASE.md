@@ -1,5 +1,35 @@
 # Agenda et participations
 
+> Documentation de l'ancienne intégration : le site lit désormais les présences
+> dans Google Sheets et ne se connecte plus à Firebase. Les données, comptes et
+> règles Firebase existants ne sont ni modifiés ni supprimés automatiquement.
+> Les instructions ci-dessous ne décrivent donc plus le fonctionnement du site actuel.
+
+## Présences avec Google Sheets
+
+Le site lit directement le premier onglet du document lié sur la page, sans
+Firebase ni copie des réponses dans le dépôt. Le document doit être accessible
+en lecture par lien public et modifiable par les personnes autorisées à répondre.
+Les prénoms et réponses affichés sur le site sont publics.
+
+La première ligne doit contenir `Prénom`, `Jeux apportés / Note`, puis des dates
+comme `Ven 08/01`. La deuxième ligne est réservée aux remarques. À partir de la
+troisième ligne, inscrire un prénom par ligne et `Oui`, `Peut-être` ou `Non` dans
+les colonnes des dates ; une cellule vide signifie aucune réponse.
+
+Les années sont déduites du jour de la semaine dans les dix prochains mois, à
+l'heure de Paris. Les dates non reconnues dans cette période sont ignorées et
+signalées. Le planning affiche les événements à venir de l'agenda correspondant
+à ces dates, sans limite de nombre ; plusieurs événements le même jour partagent
+les réponses de cette date.
+
+Les disponibilités sont actualisées au retour sur l'onglet et au plus toutes les
+cinq minutes lorsqu'il est visible. Si Google Sheets est inaccessible ou refuse
+la lecture, le calendrier reste disponible, le planning affiche les 12 prochains
+événements et le lien vers le document est affiché.
+La lecture directe dépend de l'accès réseau à Google et des permissions/CORS
+appliqués par Google ; elle doit être vérifiée depuis un réseau autorisé.
+
 ## Préparer Firebase avant publication
 
 1. Dans le projet `le12emejeu-calendrier`, créer une base Cloud Firestore et activer
@@ -74,11 +104,29 @@ npx firebase deploy --only firestore:rules --project le12emejeu-calendrier
 
 Il suffit de choisir une des deux méthodes pour publier les règles.
 
-### Activer la connexion Facebook
+### Activer les connexions sociales
 
-La connexion Facebook est temporairement masquée et la vérification automatique
-est suspendue. Pour la tester uniquement dans un navigateur, exécuter dans sa
-console, sur le site :
+Les connexions Google et Facebook sont temporairement masquées par défaut et la
+vérification automatique Facebook est suspendue. Les visiteurs non connectés ne
+peuvent pas répondre tant qu'aucune connexion n'est activée. Une session Google
+ou Facebook déjà connectée reste utilisable.
+
+Pour activer Google uniquement dans un navigateur, exécuter dans sa console,
+sur le site :
+
+```js
+localStorage.setItem("google_active", "true");
+location.reload();
+```
+
+Pour le masquer à nouveau :
+
+```js
+localStorage.removeItem("google_active");
+location.reload();
+```
+
+Pour tester Facebook uniquement dans un navigateur :
 
 ```js
 localStorage.setItem("facebook_active", "true");
@@ -92,11 +140,14 @@ localStorage.removeItem("facebook_active");
 location.reload();
 ```
 
-Ce réglage reste local au navigateur et ne constitue pas une protection d'accès.
-Pour l'activer par défaut pour tous, passer `FACEBOOK_LOGIN_ENABLED_BY_DEFAULT`
-à `true` dans `agenda.js`, mettre à jour sa version dans `index.html` et publier
+Ces réglages restent locaux au navigateur et ne constituent pas une protection
+d'accès. Pour activer un fournisseur par défaut pour tous, passer
+`GOOGLE_LOGIN_ENABLED_BY_DEFAULT` ou `FACEBOOK_LOGIN_ENABLED_BY_DEFAULT` à
+`true` dans `agenda.js`, mettre à jour sa version dans `index.html` et publier
 les deux fichiers ensemble. Tester au préalable la connexion réelle et les
 autorisations Meta ci-dessous.
+
+### Configurer la connexion Facebook
 
 1. Dans [Meta for Developers](https://developers.facebook.com/apps/), créer
    une application et ajouter le cas d'utilisation Facebook Login pour le Web.
@@ -150,17 +201,17 @@ Firebase Authentication peut néanmoins conserver des données du compte associ�
 pas affichées dans la liste publique des participants. Une politique de
 confidentialité doit expliquer ces traitements et la suppression des données.
 
-Une connexion Google est proposée pour enregistrer ou modifier une réponse ;
-Facebook est temporairement masqué sauf activation locale. Une session Facebook déjà connectée reste
-utilisable. Lier un compte social à un compte anonyme existant conserve son
+Les connexions Google et Facebook sont masquées par défaut, mais une session
+sociale déjà connectée reste utilisable. Lier un compte social à un compte
+anonyme existant conserve son
 identifiant et ses inscriptions. La liaison est demandée sur le navigateur
 d'origine lors de la prochaine réponse. Si le compte choisi
 est déjà associé à un autre compte, l'utilisateur peut annuler ou choisir ce compte après avertissement :
 les réponses anonymes ne sont pas transférées et peuvent devenir inaccessibles.
 L'interface ne propose pas de déconnexion ; les inscriptions restent attachées
 au compte choisi. Un changement de compte ne reprend pas le pseudo d'un autre
-compte depuis le stockage local. Lors de la première réponse, le
-choix de connexion propose Google ; le compte local n'est plus proposé.
+compte depuis le stockage local. Lors de la première réponse, seuls les
+fournisseurs activés sont proposés ; le compte local n'est plus proposé.
 La connexion est proposée lorsqu'une réponse est choisie. Si Facebook est
 réactivé, le site vérifie si Facebook a déjà autorisé l'application. Cette vérification
 dépend du navigateur et des autorisations accordées ; les boutons restent

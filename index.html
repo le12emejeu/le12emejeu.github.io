@@ -316,38 +316,6 @@
             font-size: 0.8rem;
         }
 
-        .calendar-legend {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
-            color: #475569;
-            font-weight: 600;
-        }
-
-        .legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 4px;
-            display: inline-block;
-            border: 1px solid #94a3b8;
-            box-sizing: border-box;
-        }
-
-        .legend-dot.going { background-color: var(--response-going); }
-        .legend-dot.maybe { background-color: var(--response-maybe); }
-        .legend-dot.absent { background-color: var(--response-absent); }
-        .legend-dot.unanswered { background-color: var(--response-unanswered); }
-        .legend-dot.unknown { background-color: var(--response-unknown); }
-
         .calendar-wrapper {
             position: relative;
             width: 100%;
@@ -394,90 +362,9 @@
         .planning-view .fc .fc-toolbar-chunk:first-child,
         .planning-view .fc .fc-toolbar-chunk:nth-child(2) { display: none; }
         .planning-view .fc .fc-header-toolbar { justify-content: center; }
-        .planning-profile { margin-bottom: 12px; }
-        .auth-controls { margin: 12px 0; }
-        .auth-controls p { margin: 6px 0; }
-        .auth-controls button {
-            padding: 8px 12px;
-            border: 1px solid #1565c0;
-            border-radius: 6px;
-            background: #fff;
-            color: #123b70;
-            cursor: pointer;
-            font: inherit;
-        }
-        .auth-controls button:disabled { opacity: 0.55; cursor: not-allowed; }
-        #auth-providers button:not([hidden]) {
-            display: block;
-            box-sizing: border-box;
-            width: 100%;
-            margin: 8px 0;
-            padding: 10px 12px;
-            border: 1px solid #1565c0;
-            background: #1565c0;
-            color: #fff;
-            font-weight: 600;
-        }
-        #auth-providers button:hover:not(:disabled) { background: #0d47a1; }
-        #auth-providers button:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
-        .participation-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
-        .upcoming-events button.action {
-            padding: 8px 12px;
-            border: 0;
-            border-radius: 6px;
-            background: #00897b;
-            color: white;
-            cursor: pointer;
-            font: inherit;
-        }
-        .upcoming-events .participation-actions button.action { background: #1565c0; }
-        .upcoming-events .participation-actions button.action:hover:not(:disabled) { background: #0d47a1; }
-        .upcoming-events .participation-actions button[aria-pressed="false"] { background: #dbeafe; color: #123b70; }
-        .upcoming-events .participation-actions button[aria-pressed="false"]:hover:not(:disabled) { background: #bfdbfe; }
-        .upcoming-events .participation-actions.has-response button[aria-pressed="false"] { background: #e5e7eb; color: #374151; }
-        .upcoming-events .participation-actions.has-response button[aria-pressed="false"]:hover:not(:disabled) { background: #d1d5db; }
-        .upcoming-events .participation-actions button[aria-pressed="true"] { background: #1565c0; color: #fff; }
         .upcoming-events button:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
         .upcoming-events button:disabled { opacity: 0.55; cursor: not-allowed; }
         .participation-message { color: #9a3412; }
-        .participant-name-display {
-            padding: 0;
-            border: 0;
-            background: transparent;
-            color: #1565c0;
-            cursor: pointer;
-            font: inherit;
-            font-weight: 700;
-            text-decoration: underline;
-        }
-        .nickname-dialog {
-            width: min(420px, calc(100% - 32px));
-            padding: 22px;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            color: #1e293b;
-        }
-        .nickname-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
-        .nickname-dialog h3 { margin-top: 0; }
-        .nickname-dialog label, .nickname-dialog input { display: block; width: 100%; }
-        .nickname-dialog input { box-sizing: border-box; margin-top: 6px; padding: 9px; font: inherit; }
-        .nickname-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-        .nickname-dialog button {
-            padding: 8px 12px;
-            border: 0;
-            border-radius: 6px;
-            cursor: pointer;
-            font: inherit;
-        }
-        #nickname-cancel { background: #e2e8f0; color: #1e293b; }
-        #nickname-save { background: #1565c0; color: #fff; }
-        #auth-cancel { background: #e2e8f0; color: #1e293b; }
-        #auth-submit { background: #1565c0; color: #fff; }
-        .nickname-dialog button:disabled { opacity: 0.55; cursor: not-allowed; }
-        .nickname-status { min-height: 1.4em; color: #9a3412; }
-        .recurrence-dialog { width: min(460px, calc(100% - 32px)); padding: 22px; border: 1px solid #cbd5e1; border-radius: 12px; }
-        .recurrence-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
-        .recurrence-dialog button { display: block; margin: 8px 0; padding: 8px 12px; font: inherit; cursor: pointer; }
 
         .fc {
             --fc-button-bg-color: #00897b;
@@ -533,15 +420,7 @@
             transition: transform 0.15s ease, filter 0.15s ease;
         }
 
-        .fc .fc-daygrid-event.fc-response-going { background-color: var(--response-going); border-color: #86efac; color: #14532d; }
-        .fc .fc-daygrid-event.fc-response-maybe { background-color: var(--response-maybe); border-color: #fdba74; color: #7c2d12; }
-        .fc .fc-daygrid-event.fc-response-absent { background-color: var(--response-absent); border-color: #fca5a5; color: #7f1d1d; }
-        .fc .fc-daygrid-event.fc-response-unknown { background-color: var(--response-unknown); border-color: #cbd5e1; color: #334155; }
         .fc .fc-list-event .fc-list-event-dot { border-color: #0288d1; }
-        .fc .fc-list-event.fc-response-going .fc-list-event-dot { border-color: #16803c; }
-        .fc .fc-list-event.fc-response-maybe .fc-list-event-dot { border-color: #d97706; }
-        .fc .fc-list-event.fc-response-absent .fc-list-event-dot { border-color: #c62828; }
-        .fc .fc-list-event.fc-response-unknown .fc-list-event-dot { border-color: #64748b; }
 
         .fc .fc-daygrid-event:hover,
         .fc .fc-list-event:hover {
@@ -722,17 +601,11 @@
                     </div>
                 </div>
                 <p style="font-size: 0.9rem; margin-top: 0; margin-bottom: 10px; color: #64748b;">Pensez à vérifier l'agenda pour confirmer les dates et horaires ! Cliquez sur une date pour voir les détails.</p>
-                <div class="calendar-legend" aria-label="Vos réponses aux événements">
-                    <span class="legend-item"><span class="legend-dot going"></span>Je viens</span>
-                    <span class="legend-item"><span class="legend-dot maybe"></span>Peut-être</span>
-                    <span class="legend-item"><span class="legend-dot absent"></span>Absent</span>
-                    <span class="legend-item"><span class="legend-dot unanswered"></span>Pas répondu</span>
-                    <span class="legend-item"><span class="legend-dot unknown"></span>État indisponible</span>
-                </div>
+                <p>Pour indiquer ou modifier vos disponibilités, <a id="sheet-link" href="https://docs.google.com/spreadsheets/d/1mBfiurj-t1JUF8lpnIUoWOXCvgRxcJZCRxQk9WnX4z8/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" title="Ouvre le document dans un nouvel onglet">renseignez le document de disponibilités</a>.</p>
+                <p id="presence-status" class="participation-message" role="status"></p>
                 <div class="calendar-wrapper">
                     <div id="fullcalendar-agenda">Chargement du calendrier...</div>
                     <div id="planning-view" hidden>
-                        <div class="planning-profile" id="planning-profile"></div>
                         <div class="planning-list" id="planning-list"></div>
                     </div>
                 </div>
@@ -743,53 +616,10 @@
                     <div id="upcoming-event" hidden>
                         <p class="upcoming-summary">
                             <strong id="event-datetime"></strong> — <span id="event-title"></span><br>
-                            <span id="event-count"></span><span id="event-participants"></span>
+                            <span id="event-count"></span>
                         </p>
-                        <div id="participation-actions" class="participation-actions"></div>
-                        <div id="participant-controls">
-                            <div class="auth-controls">
-                                <p id="auth-status" role="status" data-state="loading">Chargement de la connexion…</p>
-                                <p id="auth-message" class="participation-message" role="status"></p>
-                            </div>
-                            <button id="participant-name-display" class="participant-name-display" type="button" aria-haspopup="dialog" hidden></button>
-                            <p id="participation-message" class="participation-message" role="status"></p>
-                        </div>
                     </div>
                 </section>
-                <dialog id="auth-dialog" class="nickname-dialog" aria-labelledby="auth-dialog-title">
-                    <h3 id="auth-dialog-title">Choisissez comment répondre</h3>
-                    <div id="auth-providers" class="auth-controls">
-                        <button id="auth-google" type="button">Se connecter avec Google</button>
-                        <button id="auth-facebook" type="button" hidden disabled>Se connecter avec Facebook</button>
-                    </div>
-                    <form id="auth-name-form" hidden>
-                        <label for="participant-name">Prénom ou pseudo (20 caractères maximum, visible publiquement)</label>
-                        <input id="participant-name" type="text" maxlength="20" autocomplete="nickname" required>
-                        <div class="nickname-dialog-actions">
-                            <button id="auth-submit" type="submit">Continuer</button>
-                        </div>
-                    </form>
-                    <p id="auth-dialog-message" class="nickname-status" role="status"></p>
-                    <button id="auth-cancel" type="button">Annuler</button>
-                </dialog>
-                <dialog id="auth-conflict-dialog" class="recurrence-dialog" aria-labelledby="auth-conflict-title">
-                    <h3 id="auth-conflict-title">Compte déjà utilisé</h3>
-                    <p>Ce compte possède déjà ses propres inscriptions. En continuant, les réponses anonymes de ce navigateur ne seront pas transférées et pourraient devenir inaccessibles. Elles resteront visibles jusqu'à leur suppression.</p>
-                    <button id="auth-conflict-switch" type="button">Continuer avec ce compte</button>
-                    <button id="auth-conflict-cancel" type="button">Annuler</button>
-                </dialog>
-                <dialog id="nickname-dialog" class="nickname-dialog" aria-labelledby="nickname-title">
-                    <form id="nickname-form">
-                        <h3 id="nickname-title">Modifier votre prénom ou pseudo</h3>
-                        <label for="nickname-input">Visible publiquement (20 caractères maximum)</label>
-                        <input id="nickname-input" type="text" maxlength="20" autocomplete="nickname" required>
-                        <p id="nickname-status" class="nickname-status" role="status" aria-live="polite"></p>
-                        <div class="nickname-dialog-actions">
-                            <button class="action" id="nickname-cancel" type="button">Annuler</button>
-                            <button class="action" id="nickname-save" type="submit">Enregistrer</button>
-                        </div>
-                    </form>
-                </dialog>
             </div>
         </div>
     </div>
@@ -798,16 +628,6 @@
         <p>&copy; 2027 Association Le 12ème Jeu - Ambarès-et-Lagrave</p>
     </footer>
 
-    <script>
-        setTimeout(() => {
-            const status = document.getElementById("auth-status");
-            if (status.dataset.state === "loading") {
-                status.dataset.state = "timeout";
-                status.textContent = "Connexion indisponible ou trop lente. Rechargez la page et vérifiez votre connexion.";
-                console.error("Initialisation de la connexion non terminée après 15 secondes : vérifiez le chargement d'agenda.js et de Firebase.");
-            }
-        }, 15000);
-    </script>
-    <script type="module" src="./agenda.js?v=20261226-13"></script>
+    <script type="module" src="./agenda.js?v=20261228-3"></script>
 </body>
 </html>

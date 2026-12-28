@@ -162,7 +162,7 @@ test("les groupes du planning comptent et trient les participants dans chaque é
         ["bob", { name: "Bob", status: "absent" }]
     ]));
     assert.deepEqual(groups, [
-        { label: "Je viens", names: ["Alice", "Zoé"] },
+        { label: "Participe", names: ["Alice", "Zoé"] },
         { label: "Peut-être", names: [] },
         { label: "Absents", names: ["Bob"] }
     ]);

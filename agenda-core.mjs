@@ -58,7 +58,7 @@ export function attendanceForEvent(event, registrations, subscriptions) {
 }
 
 export function attendanceGroups(entries) {
-    return [["going", "Je viens"], ["maybe", "Peut-être"], ["absent", "Absents"]]
+    return [["going", "Participe"], ["maybe", "Peut-être"], ["absent", "Absents"]]
         .map(([status, label]) => ({
             label, names: [...entries.values()].filter((entry) => entry.status === status)
                 .map((entry) => entry.name).sort((a, b) => a.localeCompare(b, "fr"))

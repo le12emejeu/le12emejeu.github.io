@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "test": "node --test tests/agenda.test.mjs tests/validate-agenda.test.mjs tests/social-login.test.mjs",
+    "test": "node --test tests/agenda.test.mjs tests/validate-agenda.test.mjs tests/social-login.test.mjs tests/presences.test.mjs",
     "test:rules": "firebase emulators:exec --only auth,firestore --project demo-le12emejeu \"node --test tests/firestore.test.mjs tests/auth-integration.test.mjs\""
   },
   "devDependencies": {
