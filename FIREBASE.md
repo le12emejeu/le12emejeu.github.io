@@ -12,10 +12,12 @@ Firebase ni copie des réponses dans le dépôt. Le document doit être accessib
 en lecture par lien public et modifiable par les personnes autorisées à répondre.
 Les prénoms et réponses affichés sur le site sont publics.
 
-La première ligne doit contenir `Prénom`, `Jeux apportés / Note`, puis des dates
-comme `Ven 08/01`. La deuxième ligne est réservée aux remarques. À partir de la
-troisième ligne, inscrire un prénom par ligne et `Oui`, `Peut-être` ou `Non` dans
-les colonnes des dates ; une cellule vide signifie aucune réponse.
+La première ligne doit contenir `Prénom`, puis des dates comme `Ven 08/01`.
+La ligne `Note, remarque` contient, pour chaque date, une remarque facultative
+affichée sous le titre de l'événement. Pour les participants, inscrire un prénom
+par ligne et `Oui`, `Peut-être` ou `Non` dans les colonnes des dates ; une cellule
+vide signifie aucune réponse. L'ancien format avec la colonne `Jeux apportés / Note`
+reste compatible.
 
 Les années sont déduites du jour de la semaine dans les dix prochains mois, à
 l'heure de Paris. Les dates non reconnues dans cette période sont ignorées et

@@ -2,19 +2,19 @@ import {
     attendanceGroups, formatEventTitle, formatOccurrence, formatPlanningOccurrence, isUpcoming,
     occurrencesBetween, parseCalendar, upcomingOccurrences
 } from "./agenda-core.mjs?v=20261228-2";
-import { parsePresences } from "./presences.mjs?v=20261228-2";
+import { parsePresences } from "./presences.mjs?v=20261228-4";
 
 const elements = Object.fromEntries([
-    "agenda-status", "upcoming-event", "event-count", "event-title", "event-datetime",
+    "agenda-status", "upcoming-event", "event-count", "event-title", "event-datetime", "event-note",
     "fullcalendar-agenda", "upcoming-events", "planning-view", "planning-list",
-    "open-planning", "presence-status", "sheet-link"
+    "open-planning", "presence-status", "sheet-link", "calendar-instruction", "calendar-sheet-action"
 ].map((id) => [id, document.getElementById(id)]));
 
 const SHEET_EXPORT = "https://docs.google.com/spreadsheets/d/1mBfiurj-t1JUF8lpnIUoWOXCvgRxcJZCRxQk9WnX4z8/export?format=csv";
 const REFRESH_INTERVAL = 5 * 60 * 1000;
 const state = {
     parsed: null, selected: null, planning: false, planningEvents: [],
-    presences: null, presenceError: false, presenceLoading: true, presenceWarning: "",
+    presences: null, notes: new Map(), presenceError: false, presenceLoading: true, presenceWarning: "",
     lastFetch: 0, pending: null, planningSignature: ""
 };
 let calendar = null;
@@ -63,6 +63,7 @@ async function loadPresences(force = false) {
             if (contentType.includes("text/html")) throw new Error("Le document ne fournit pas de fichier CSV public.");
             const result = parsePresences(await response.text());
             state.presences = result.dates;
+            state.notes = result.notes;
             state.presenceWarning = result.ignoredHeaders.length
                 ? "Certaines dates du document sont hors des 10 prochains mois ou ne correspondent pas au jour indiqué."
                 : "";
@@ -70,6 +71,7 @@ async function loadPresences(force = false) {
         } catch (error) {
             console.error("Impossible de charger les présences Google Sheets :", error);
             state.presences = null;
+            state.notes = new Map();
             state.presenceError = true;
             state.presenceWarning = "";
         } finally {
@@ -81,6 +83,7 @@ async function loadPresences(force = false) {
                 console.error("Impossible de préparer le planning :", error);
                 state.presenceError = true;
                 state.presences = null;
+                state.notes = new Map();
                 state.planningEvents = [];
             }
             render();
@@ -106,6 +109,16 @@ function documentMessage(element, prefix) {
     element.replaceChildren(document.createTextNode(prefix), link, document.createTextNode("."));
 }
 
+function renderGroups(element, groups, showCounts, showNames) {
+    element.replaceChildren(...groups.map(({ label, names }) => {
+        const group = document.createElement("span");
+        group.className = "attendance-group";
+        group.textContent = `${label}${showCounts ? ` (${names.length})` : ""}`
+            + (showNames && names.length ? ` : ${names.join(", ")}` : "");
+        return group;
+    }));
+}
+
 function renderAttendance(element, event, includeNames) {
     if (state.presenceError) {
         documentMessage(element, "Participants indisponibles. Consultez le ");
@@ -120,15 +133,16 @@ function renderAttendance(element, event, includeNames) {
         documentMessage(element, "Cette date ne figure pas dans le ");
         return;
     }
-    element.textContent = attendanceGroups(entries).map(({ label, names }) =>
-        `${label} (${names.length})${includeNames && names.length ? ` : ${names.join(", ")}` : ""}`).join(" · ");
+    renderGroups(element, attendanceGroups(entries), true, includeNames);
 }
 
 function renderPlanning() {
     const list = elements["planning-list"];
     const signature = JSON.stringify([
         state.presenceError, state.presenceLoading && !state.presences && !state.presenceError,
-        state.planningEvents.map((event) => [event.id, [...(state.presences?.get(event.date)?.values() || [])]])
+        state.planningEvents.map((event) => [
+            event.id, state.notes.get(event.date), [...(state.presences?.get(event.date)?.values() || [])]
+        ])
     ]);
     if (signature === state.planningSignature) return;
     state.planningSignature = signature;
@@ -156,14 +170,23 @@ function renderPlanning() {
         count.className = "planning-event-count";
         renderAttendance(count, event, false);
         const entries = state.presences?.get(event.date);
-        card.append(date, title, count);
+        card.append(date, title);
+        const note = state.notes.get(event.date);
+        if (note) {
+            const noteElement = document.createElement("p");
+            noteElement.className = "event-note";
+            const text = document.createElement("em");
+            text.textContent = note;
+            noteElement.append(text);
+            card.append(noteElement);
+        }
+        card.append(count);
         if (entries?.size) {
             const details = document.createElement("details");
             const summary = document.createElement("summary");
             summary.textContent = "Voir les participants";
             const names = document.createElement("p");
-            names.textContent = attendanceGroups(entries).filter((group) => group.names.length)
-                .map(({ label, names }) => `${label} : ${names.join(", ")}`).join(" · ");
+            renderGroups(names, attendanceGroups(entries).filter((group) => group.names.length), false, true);
             details.append(summary, names);
             card.append(details);
         }
@@ -178,6 +201,9 @@ function render() {
     if (event) {
         elements["event-title"].textContent = formatEventTitle(event.title);
         elements["event-datetime"].textContent = formatOccurrence(event);
+        const note = state.notes.get(event.date) || "";
+        elements["event-note"].textContent = note;
+        elements["event-note"].hidden = !note;
         renderAttendance(elements["event-count"], event, true);
     }
     if (state.presenceError) {
@@ -198,6 +224,8 @@ function setPlanning(planning) {
     state.planning = planning;
     elements["planning-view"].hidden = !planning;
     elements["upcoming-events"].hidden = planning;
+    elements["calendar-instruction"].hidden = planning;
+    elements["calendar-sheet-action"].hidden = planning;
     elements["fullcalendar-agenda"].parentElement.classList.toggle("planning-view", planning);
     for (const [name, selected] of [["calendar", !planning], ["planning", planning]]) {
         const control = elements["fullcalendar-agenda"].querySelector(`.fc-${name}-button`);

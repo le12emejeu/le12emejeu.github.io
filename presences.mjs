@@ -83,18 +83,26 @@ function headerDate(value, window) {
 export function parsePresences(text, now = new Date()) {
     const rows = parseCsv(text);
     const header = rows[0] || [];
-    if (normalized(header[0] || "") !== "prenom" || normalized(header[1] || "") !== "jeux apportes / note") {
-        throw new Error("Structure du tableur inattendue : vérifiez les deux premières colonnes.");
+    if (normalized(header[0] || "") !== "prenom") {
+        throw new Error("Structure du tableur inattendue : la première colonne doit contenir Prénom.");
     }
+    const firstDateColumn = normalized(header[1] || "") === "jeux apportes / note" ? 2 : 1;
     const window = windowDates(now);
     const columns = [];
     const dates = new Map();
+    const notes = new Map();
     const ignoredHeaders = [];
     const columnCount = rows.reduce((max, row) => Math.max(max, row.length), header.length);
-    for (let column = 2; column < columnCount; column++) {
+    const noteRows = rows.slice(1).reduce((indexes, row, index) => {
+        if (/^note(?:\s*,\s*remarque)?$/.test(normalized(row[0] || ""))) indexes.push(index + 1);
+        return indexes;
+    }, []);
+    if (noteRows.length > 1) throw new Error("Plusieurs lignes de remarques ont été trouvées.");
+    const noteRow = noteRows[0];
+    for (let column = firstDateColumn; column < columnCount; column++) {
         const value = (header[column] || "").trim();
         if (!value) {
-            if (rows.slice(2).some((row) => (row[column] || "").trim())) {
+            if (rows.slice(1).some((row) => (row[column] || "").trim())) {
                 throw new Error("Une colonne de réponses ne possède pas de date.");
             }
             continue;
@@ -107,8 +115,11 @@ export function parsePresences(text, now = new Date()) {
         if (dates.has(date)) throw new Error(`Date présente plusieurs fois : ${value}`);
         columns.push({ column, date });
         dates.set(date, new Map());
+        const note = (rows[noteRow]?.[column] || "").trim();
+        if (note) notes.set(date, note);
     }
-    for (let index = 2; index < rows.length; index++) {
+    for (let index = 1; index < rows.length; index++) {
+        if (index === noteRow) continue;
         const row = rows[index];
         const name = (row[0] || "").trim();
         for (const { column, date } of columns) {
@@ -120,5 +131,5 @@ export function parsePresences(text, now = new Date()) {
             dates.get(date).set(index, { name, status });
         }
     }
-    return { dates, ignoredHeaders };
+    return { dates, notes, ignoredHeaders };
 }
